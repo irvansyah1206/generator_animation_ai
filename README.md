@@ -13,13 +13,45 @@ Aplikasi produksi video pendek vertikal (9:16) berbasis AI lokal + cloud gratis 
 5. **Opening & Closing Kuat**: Banner Hook kinetik 3 detik pertama + `boom_impact`/`whoosh`, serta pertanyaan interaktif + CTA pill + `ending_sting` di akhir video.
 
 ## Cara Menjalankan
-1. Pastikan **Node.js (v18+)** dan **FFmpeg** (`ffmpeg.exe`, `ffprobe.exe` sudah tersedia di folder root) siap.
-2. Jalankan `MULAI-STUDIO.bat` atau via terminal:
+1. Pastikan **Node.js (v18+)** siap (FFmpeg/FFprobe otomatis tersedia lewat dependency `ffmpeg-static` & `ffprobe-static` saat `npm install`).
+2. Clone & instal dependensi:
    ```powershell
+   git clone https://github.com/irvansyah1206/generator_animation_ai.git
+   cd generator_animation_ai
    npm install
+   ```
+3. Isi API Key (lihat bagian **Cara Mengisi API Key & Pindah Device** di bawah).
+4. Jalankan `MULAI-STUDIO.bat` atau via terminal:
+   ```powershell
    npm start
    ```
-3. Buka `http://localhost:3000` (atau port yang tertulis di `ACTIVE_URL.txt`).
+5. Buka `http://localhost:3000` (atau port yang tertulis di `ACTIVE_URL.txt`).
+
+## Cara Mengisi API Key & Pindah Device
+
+> Demi keamanan, file `.env` dan API key asli tidak disertakan di repository GitHub ini.
+
+### A. Pindah Device (Sudah Punya `.env` atau Key Lama)
+Jika Anda sudah pernah menjalankan aplikasi ini di laptop/PC lama dan ingin pindah ke perangkat baru:
+1. **Cara paling cepat (Salin file `.env` lama):**
+   - Ambil file `.env` dari folder project di perangkat lama (atau ambil file `studio_vault.json` yang berada satu tingkat di atas folder project lama).
+   - Di perangkat baru, tempel `.env` ke folder root `generator_animation_ai` (sejajar dengan `server.js` dan `package.json`) — atau tempel `studio_vault.json` satu level di atas folder `generator_animation_ai`.
+   - Jalankan `MULAI-STUDIO.bat` / `npm start`. Server otomatis mendeteksi dan memulihkan semua key lama (`GEMINI_API_KEY`, `GEMINI_API_KEYS`, `CLOUDFLARE_*`, `HUGGINGFACE_*`, token publikasi, dll.).
+2. **Atau tempel key lama secara manual:** gunakan salah satu cara pada bagian **B** di bawah ini.
+
+### B. Input Key Baru / Manual
+- **Opsi 1 — Lewat Tampilan Web (Paling Mudah):**
+  1. Jalankan `MULAI-STUDIO.bat` atau `npm start`, lalu buka `http://localhost:3000`.
+  2. Klik ikon/menu **Pengaturan** (*Pengaturan Google Gemini API & Akun Publikasi*).
+  3. Masukkan **Gemini API Key** utama (dan opsional kolam multi-key rotasi, `Cloudflare Account ID / Token`, `HuggingFace Token`, `Pexels/Pixabay`), klik **Tes Koneksi**, lalu simpan. Pengaturan otomatis tertulis permanen ke `.env` lokal dan `../studio_vault.json`.
+- **Opsi 2 — Edit File `.env`:**
+  1. Salin `.env.example` menjadi `.env`:
+     ```powershell
+     Copy-Item .env.example .env
+     ```
+  2. Buka `.env` dan isi minimal `GEMINI_API_KEY=...` (plus key visual/medsos lain bila digunakan).
+
+> **Catatan:** Mode animasi lokal **Remotion (Komik 2D / 3D WebGL / Mekanisme Objek / Hybrid)** tetap bisa merender video MP4 secara lokal di CPU/GPU laptop; `GEMINI_API_KEY` dipakai untuk riset topik AI, penyusunan naskah sutradara JSON, dan TTS Gemini.
 
 ## Pengujian & Verifikasi
 ```powershell
