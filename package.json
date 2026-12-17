@@ -1,0 +1,34 @@
+{
+  "name": "studio-kantor-virtual-ai-v26-nextgen-2026",
+  "version": "26.0.0",
+  "description": "Studio Kantor Virtual AI v26 (Next-Gen AI 2026 Edition — Zero Legacy Models) — Gemini 4 Neon/Carbon, Gemini 3.8 Flash Vision & TTS, Nano Banana 3 Image, Cloudflare FLUX + Leonardo Lucid Origin, HuggingFace FLUX + SD 3.5 Turbo, Cloud ZeroGPU Wan 2.2 (6-Step Fast AOT FP8) + LTX-2.5 Audio-Driven I2V, 3-Shot Veo Pro Lip-Sync Kit & Three.js r149 3D Living Office",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js",
+    "test": "node --test tests/*.test.js",
+    "komik:sample": "node remotion/scripts/make-sample.js",
+    "komik:studio": "remotion studio remotion/src/index.jsx --props=remotion/sample-props.json --public-dir=remotion/public",
+    "komik:render": "remotion render remotion/src/index.jsx KomikEpisode output/komik_sample.mp4 --props=remotion/sample-props.json --public-dir=remotion/public --concurrency=2"
+  },
+  "dependencies": {
+    "@google/genai": "^1.4.0",
+    "@gradio/client": "^1.12.0",
+    "@react-three/fiber": "^8.17.10",
+    "@remotion/bundler": "4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "@remotion/three": "^4.0.550",
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "msedge-tts": "^2.0.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.550",
+    "three": "^0.169.0"
+  }
+}

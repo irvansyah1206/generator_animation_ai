@@ -1,0 +1,25 @@
+{
+  "enabled": false,
+  "schedules": [
+    "07:00",
+    "12:00",
+    "19:00"
+  ],
+  "jitterMaxMinutes": 10,
+  "maxPostsPerDay": 3,
+  "durationSec": 45,
+  "visualStyle": "real_engine_3d",
+  "audience": "kids_tk_sd",
+  "contentMode": "single_deep",
+  "niche": "Edukasi sains anak, berhitung seru, dan cerita moral modern",
+  "monetizationGoal": "views",
+  "affiliateProduct": "",
+  "marketLang": "id",
+  "geminiTtsVoice": "Kore",
+  "autoIdeaWhenEmpty": true,
+  "topicQueue": [
+    "Cara cepat belajar penjumlahan 1 sampai 10 dengan contoh buah apel dan jeruk",
+    "Kenapa pelangi memiliki 7 warna setelah hujan turun?",
+    "Petualangan mencari tahu bagaimana lebah mengubah nektar bunga menjadi madu"
+  ]
+}

@@ -1,0 +1,26 @@
+================================================================================
+PANDUAN LENGKAP: STUDIO KANTOR VIRTUAL AI v26 (NEXT-GEN AI 2026 EDITION)
+================================================================================
+
+SELURUH MODEL AI LAWAS SUDAH DIHAPUS & DIGANTI KE VERSI AI TERBARU (DES 2026):
+1. Otak Sutradara & Art Director:
+   - Default baru: `gemini-4-neon` (pilihan: `gemini-4-carbon`, `gemini-3.8-flash`).
+   - Vision DNA Lock & Smart Critic: `gemini-3.8-flash` / `gemini-3.8-flash-lite`.
+   - Suara Narator: `gemini-3.8-flash-tts` + `gemini-3.8-flash-lite-tts`.
+   - Auto-migrasi otomatis menimpa nilai lama di `../studio_vault.json`.
+
+2. Mesin Gambar AI Terbaru (Bebas SDXL 1.0 & DreamShaper 8 Lawas):
+   - Gemini Native Image: **`gemini-nano-banana-3`** (cadangan `nano-banana-2.1`, `gemini-3-pro-image`).
+   - Cloudflare Workers AI: **`@cf/black-forest-labs/flux-1-schnell`** -> **`@cf/leonardo/lucid-origin`** -> `sdxl-lightning`.
+   - Hugging Face Space & Router: **`FLUX.1-schnell`**, **`FLUX.1-merged`**, **`SD 3.5 Large Turbo`**, **`FLUX.1-dev`**.
+
+3. Mesin Video Gerak AI Cloud Terbaru (ZERO Wan 2.1 / LTX-Video 0.9 Lawas!):
+   - Default ZeroGPU: **`zerogpu-aoti/wan2-2-fp8da-aoti-faster`** (Wan 2.2 14B FP8 AOT — hanya 6 steps, jauh lebih cepat & hemat kuota gratis!).
+   - Cadangan otomatis: **`Lightricks/ltx-2-distilled`** & **`Lightricks/LTX-2`** (mendukung pengiriman file audio TTS langsung untuk gerak sinkron suara!), **`Wan-AI/Wan2.2-TI2V-5B`**, & **`Wan-AI/Wan2.2-I2V-A14B`**.
+   - Notebook Opsional Colab T4: `colab_gpu_gratis/Studio_AI_TrueMotion_I2V_T4_v26.ipynb` memakai **`Wan-AI/Wan2.2-TI2V-5B-Diffusers`** (`float16`).
+   - Mode `⭐ 3-Shot Veo Pro (24-30s)` + tombol `Unduh PNG`, `Prompt Veo`, `+Veo MP4` (pertahankan Audio & Lip-Sync asli Veo), & `🎬 Rakit Film Final`.
+
+TIPS MAKSIMAL RP 0 (100% DI-HANDLE CLOUD AI):
+- Pasang 2-4 token akun Hugging Face gratis di kolom **Pool Multi-Token HF Gratis** (Pengaturan) agar kuota ZeroGPU Wan 2.2 / LTX-2.5 berlipat ganda.
+- Gunakan durasi **30 Detik** atau **3-Shot Veo Pro (24-30s)** agar kuota cloud gratis cukup menggerakkan seluruh adegan kunci!
+================================================================================

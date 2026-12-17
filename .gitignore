@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+remotion/node_modules/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+studio_vault.json
+
+# Generated runtime assets, videos & caches
+output/
+runtime_assets/
+video_mentah/
+aset_tambahan/
+_backup_pre_komik/
+
+# Local runtime state & logs
+ACTIVE_URL.txt
+autopilot_state.json
+qc_queue.json
+*.log
+
+# Platform binaries (installed via npm ffmpeg-static / ffprobe-static)
+*.exe
+
+# OS artifacts
+.DS_Store
+Thumbs.db

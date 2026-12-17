@@ -1,0 +1,3188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Kantor Virtual AI v26 — Next-Gen AI 2026 (Gemini 4 + Nano Banana 3 + Wan 2.2 / LTX-2.5)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r149/three.min.js';s.onload=function(){if(!window.office3dCtrl&&typeof initLiving3DOffice==='function'){window.office3dCtrl=initLiving3DOffice();}};document.head.appendChild(s);"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #090e1a;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .hidden { display: none !important; }
+    .iso-stage {
+      perspective: 1400px;
+      background: radial-gradient(circle at 50% 35%, #1e293b 0%, #090d16 75%);
+    }
+    .iso-floor {
+      transform: rotateX(54deg) rotateZ(-42deg);
+      transform-style: preserve-3d;
+      box-shadow: -28px 28px 0px #0f172a, -34px 34px 50px rgba(0,0,0,0.85);
+    }
+    .desk-card {
+      transform-style: preserve-3d;
+      transition: all 0.3s ease;
+    }
+    .desk-card:hover { transform: translateZ(12px) scale(1.03); }
+    .agent-active { animation: bounceWork 0.7s infinite alternate ease-in-out; }
+    @keyframes bounceWork {
+      from { transform: translateY(0px) scale(1); }
+      to { transform: translateY(-7px) scale(1.06); }
+    }
+    .speech-bubble {
+      transform: rotateZ(42deg) rotateX(-54deg);
+      transform-origin: bottom center;
+      pointer-events: none;
+    }
+    .zone-label { transform: rotateZ(42deg) rotateX(-54deg); }
+
+    /* === V15 LIVE CORPORATE AGENCY OFFICE STYLES === */
+    .office-blueprint-bg {
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.08), transparent 45%),
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+    }
+    .office-room {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.94) 0%, rgba(11, 17, 32, 0.96) 100%);
+      border: 1.5px solid rgba(100, 116, 139, 0.35);
+      transition: all 0.3s ease;
+    }
+    .office-room:hover {
+      border-color: rgba(56, 189, 248, 0.75);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.16);
+      transform: translateY(-2px);
+    }
+    .office-room-working {
+      border-color: #34d399 !important;
+      box-shadow: 0 0 28px rgba(52, 211, 153, 0.28) !important;
+    }
+    @keyframes typeHands {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes headNod {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(3.5deg); }
+    }
+    @keyframes screenGlow {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    @keyframes eqBar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    @keyframes steamRise {
+      0% { transform: translateY(0) scale(0.9); opacity: 0.7; }
+      100% { transform: translateY(-10px) scale(1.2); opacity: 0; }
+    }
+    .worker-hands { animation: typeHands 0.42s infinite ease-in-out; }
+    .worker-head { transform-origin: center bottom; animation: headNod 2.4s infinite ease-in-out; }
+    .monitor-glow { animation: screenGlow 1.9s infinite ease-in-out; }
+    .eq-bar { transform-origin: bottom; animation: eqBar 0.55s infinite ease-in-out; }
+    .coffee-steam { animation: steamRise 2.1s infinite ease-out; }
+    #officeCourier {
+      transition: left 0.95s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.95s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div id="fileProtocolWarning" class="hidden bg-rose-600 text-white px-4 py-3 text-xs font-bold text-center z-50">
+    PERHATIAN: Jangan buka file HTML langsung. Klik ganda <b>MULAI-STUDIO.bat</b> lalu buka alamat <b>http://localhost:3000</b> di browser!
+  </div>
+
+  <!-- Top Navbar -->
+  <header class="border-b border-slate-800 bg-slate-950/95 backdrop-blur px-4 py-3 flex flex-wrap items-center justify-between gap-3 z-30">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-sky-400 to-amber-400 flex items-center justify-center text-slate-950 font-extrabold text-base shadow-lg">
+        v26
+      </div>
+      <div>
+        <h1 class="font-extrabold text-base md:text-lg tracking-tight text-white">Kantor Agency Virtual AI v26 — Next-Gen AI 2026 Edition</h1>
+        <p class="text-xs text-slate-400">Gemini 4 Neon/Carbon &rarr; Nano Banana 3 + TTS 3.8 &rarr; Wan 2.2 (6-Step) &amp; LTX-2.5 Audio-Driven + Veo Pro</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+      <span id="badgeFfmpeg" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">FFmpeg: ...</span>
+      <span id="badgeGemini" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 font-semibold">Gemini Key: ...</span>
+      <span id="badgeWatchdog" class="px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700 font-semibold" title="Otomatis pulihkan koneksi & refresh jika render macet">Watchdog: Aktif</span>
+      <span id="badgeHardwareGpu" class="px-2.5 py-1 rounded-full bg-sky-950 text-sky-300 border border-sky-700 font-semibold" title="Deteksi GPU lokal untuk render 2D & 3D WebGL">GPU: Deteksi...</span>
+      <button id="btnGpuT4Status" onclick="openGpuT4Modal()" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-700/60 font-bold transition" title="Opsional: Hubungkan GPU T4 Gratis Google Colab untuk animasi penuh 24fps di semua adegan panjang">⚡ GPU T4: Standby</button>
+      <button onclick="forceSafeRefresh()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600 font-bold transition" title="Pulihkan tampilan & sinkronkan ulang data tanpa menghapus video">
+        ↻ Refresh
+      </button>
+      <button onclick="switchTab('qc')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 font-extrabold text-white transition shadow">
+        Meja QC (<span id="topQcCount">0</span>)
+      </button>
+      <button onclick="openSettings()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 font-extrabold text-slate-950 transition shadow">
+        Pengaturan Gemini & Sosmed
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 relative">
+
+    <!-- Left Column: Isometric Virtual Office OR Editable Blueprint Workspace -->
+    <section class="lg:col-span-7 xl:col-span-7 flex flex-col border-r border-slate-800 bg-slate-950/40">
+
+      <!-- View Switcher on Left Stage -->
+      <div class="flex items-center justify-between px-4 py-2.5 border-b border-slate-800 bg-slate-950/80 text-xs">
+        <div class="flex flex-wrap gap-1.5">
+          <button id="viewOfficeBtn" onclick="setLeftView('office')" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold">
+            Kantor 3D Live
+          </button>
+          <button id="viewBlueprintBtn" onclick="setLeftView('blueprint')" class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-bold">
+            Editor Blueprint <span id="bpReadyDot" class="hidden inline-block w-2 h-2 rounded-full bg-emerald-400 ml-1"></span>
+          </button>
+          <button id="viewReviewBtn" onclick="setLeftView('review')" class="px-3 py-1 rounded-lg bg-slate-800 text-emerald-300 hover:text-white font-extrabold border border-emerald-500/40">
+            Review Video &amp; Adegan <span id="reviewReadyDot" class="hidden inline-block w-2 h-2 rounded-full bg-rose-400 ml-1"></span>
+          </button>
+        </div>
+        <div id="studioStatusText" class="text-[11px] text-amber-300 font-semibold truncate max-w-xs">Siap riset materi mendalam via Google Gemini.</div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 bg-slate-900">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-400 via-sky-400 to-amber-400 w-0 transition-all duration-500"></div>
+      </div>
+
+      <!-- LEFT VIEW A: TRUE 3D INTERACTIVE LIVING AGENCY OFFICE (THREE.JS WEBGL) -->
+      <div id="leftOfficeView" class="flex-1 flex flex-col bg-slate-950 min-h-[560px] relative overflow-hidden">
+
+        <!-- 3D Office Top HUD Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-950/90 border-b border-slate-800 text-[11px] z-20">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="font-extrabold text-white">Kantor Agency 3D Live</span>
+            <span class="text-slate-400 hidden sm:inline">• Drag putar kamera • Scroll zoom • Klik ruangan 3D</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
+            <button type="button" onclick="office3dSetCamera('iso')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold border border-slate-700">Isometrik</button>
+            <button type="button" onclick="office3dSetCamera('focus')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold border border-slate-700">Fokus Aktif</button>
+            <button type="button" id="btnOfficeOrbit" onclick="office3dToggleOrbit()" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 font-bold border border-slate-700">Putar: Off</button>
+          </div>
+        </div>
+
+        <!-- 3D WebGL Viewport Container -->
+        <div id="office3dContainer" class="relative flex-1 w-full min-h-[470px] cursor-grab active:cursor-grabbing select-none" style="background: radial-gradient(circle at 50% 30%, #16223a 0%, #070b14 82%);">
+          <canvas id="office3dCanvas" class="w-full h-full block"></canvas>
+
+          <!-- Floating 3D-Projected Labels & Speech Bubbles Layer -->
+          <div id="office3dHudLayer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+
+          <!-- Active Speech Bubble Floating Banner -->
+          <div id="office3dActiveBubble" class="hidden pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-full px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-[11px] shadow-2xl border-2 border-slate-950 max-w-[240px] text-center"></div>
+
+          <!-- Quick Room Teleport Strip (Bottom Overlay) -->
+          <div class="absolute bottom-2.5 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none z-20">
+            <div class="flex flex-wrap gap-1 pointer-events-auto">
+              <button type="button" onclick="office3dFocusRoom('riset', true)" class="px-2 py-1 rounded-lg bg-slate-950/85 hover:bg-sky-900/90 text-sky-300 border border-sky-700/60 text-[10px] font-bold backdrop-blur">1. Dafa (Riset)</button>
+              <button type="button" onclick="office3dFocusRoom('gaya', true)" class="px-2 py-1 rounded-lg bg-slate-950/85 hover:bg-pink-900/90 text-pink-300 border border-pink-700/60 text-[10px] font-bold backdrop-blur">2. Gaya (Animasi)</button>
+              <button type="button" onclick="office3dFocusRoom('karya', true)" class="px-2 py-1 rounded-lg bg-slate-950/85 hover:bg-emerald-900/90 text-emerald-300 border border-emerald-700/60 text-[10px] font-bold backdrop-blur">3. Karya (Audio)</button>
+              <button type="button" onclick="office3dFocusRoom('produser', true)" class="px-2 py-1 rounded-lg bg-slate-950/85 hover:bg-orange-900/90 text-orange-300 border border-orange-700/60 text-[10px] font-bold backdrop-blur">4. Rapat</button>
+              <button type="button" onclick="office3dFocusRoom('lobi', true)" class="px-2 py-1 rounded-lg bg-slate-950/85 hover:bg-amber-900/90 text-amber-300 border border-amber-700/60 text-[10px] font-bold backdrop-blur">5. Render Irvan</button>
+              <button type="button" onclick="office3dFocusRoom('qc', true)" class="px-2 py-1 rounded-lg bg-slate-950/85 hover:bg-rose-900/90 text-rose-300 border border-rose-700/60 text-[10px] font-bold backdrop-blur">6. QC Istri</button>
+            </div>
+            <div id="office3dCourierPill" class="px-2.5 py-1 rounded-full bg-slate-950/85 border border-amber-500/60 text-amber-300 text-[10px] font-extrabold backdrop-blur">
+              Kurir 3D: Siap antar berkas
+            </div>
+          </div>
+
+          <!-- Rich 2D Interactive Fallback (tampil otomatis hanya jika PC tanpa WebGL / offline total) -->
+          <div id="office3dFallback" class="hidden absolute inset-0 p-4 overflow-y-auto bg-slate-950/95 z-10">
+            <div class="text-[11px] text-amber-300 font-bold mb-2.5 flex items-center justify-between">
+              <span>🏢 Mode Kantor 2D Interaktif (WebGL/CDN sedang tidak tersedia — semua fitur 100% aktif)</span>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2.5 text-xs">
+              <div id="fbRoom-riset" onclick="setLeftView('blueprint')" class="cursor-pointer rounded-xl p-3 bg-slate-900 border border-sky-700/60 hover:border-sky-400 space-y-1">
+                <div class="text-[10px] font-extrabold text-sky-400">1. DAFA • RISET &amp; NASKAH</div>
+                <div class="text-2xl">🧑‍💻</div>
+                <div id="fbTxt-riset" class="text-[10px] text-slate-300">Siap riset &amp; susun blueprint...</div>
+              </div>
+              <div id="fbRoom-gaya" onclick="setLeftView('blueprint')" class="cursor-pointer rounded-xl p-3 bg-slate-900 border border-pink-700/60 hover:border-pink-400 space-y-1">
+                <div class="text-[10px] font-extrabold text-pink-400">2. GAYA • ANIMASI 9:16</div>
+                <div class="text-2xl">🎨</div>
+                <div id="fbTxt-gaya" class="text-[10px] text-slate-300">Siap melukis visual full-bleed...</div>
+              </div>
+              <div id="fbRoom-karya" onclick="switchTab('assets')" class="cursor-pointer rounded-xl p-3 bg-slate-900 border border-emerald-700/60 hover:border-emerald-400 space-y-1">
+                <div class="text-[10px] font-extrabold text-emerald-400">3. KARYA • AUDIO &amp; SFX</div>
+                <div class="text-2xl">🎙️</div>
+                <div id="fbTxt-karya" class="text-[10px] text-slate-300">Siap rekam Gemini TTS 3.8...</div>
+              </div>
+              <div id="fbRoom-produser" onclick="switchTab('autopilot')" class="cursor-pointer rounded-xl p-3 bg-slate-900 border border-orange-700/60 hover:border-orange-400 space-y-1">
+                <div class="text-[10px] font-extrabold text-orange-400">4. PRODUSER • RAPAT</div>
+                <div class="text-2xl">📋</div>
+                <div id="fbTxt-produser" class="text-[10px] text-slate-300">Siap atur jadwal Auto-Pilot...</div>
+              </div>
+              <div id="fbRoom-lobi" onclick="setLeftView('review')" class="cursor-pointer rounded-xl p-3 bg-slate-900 border border-amber-700/60 hover:border-amber-400 space-y-1">
+                <div class="text-[10px] font-extrabold text-amber-400">5. IRVAN • RENDER HD</div>
+                <div class="text-2xl">🎬</div>
+                <div id="fbTxt-lobi" class="text-[10px] text-slate-300">Siap rakit FFmpeg libx264 HD...</div>
+              </div>
+              <div id="fbRoom-qc" onclick="setLeftView('review')" class="cursor-pointer rounded-xl p-3 bg-slate-900 border border-rose-700/60 hover:border-rose-400 space-y-1">
+                <div class="text-[10px] font-extrabold text-rose-400">6. ISTRI • MEJA QC</div>
+                <div class="text-2xl">✅</div>
+                <div id="fbTxt-qc" class="text-[10px] text-slate-300">Siap review &amp; tayangkan...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEFT VIEW B: DEEP RESEARCH & EDITABLE BLUEPRINT WORKSPACE -->
+      <div id="leftBlueprintView" class="hidden flex-1 overflow-y-auto p-4 space-y-4 max-h-[82vh]">
+        <div id="bpEmptyState" class="p-8 border border-dashed border-slate-700 rounded-2xl text-center text-slate-400 text-xs space-y-2">
+          <div class="text-2xl">🔬</div>
+          <div class="font-bold text-white text-sm">Belum Ada Blueprint Materi</div>
+          <p>Isi ide topik di panel kanan lalu klik <b>"1. Riset Materi & Susun Blueprint"</b>. Seluruh fakta, langkah detail, konsistensi karakter, dan daftar adegan akan tampil di sini untuk diperiksa/diedit sebelum render video.</p>
+        </div>
+
+        <div id="bpEditorContainer" class="hidden space-y-4 text-xs">
+          <div class="bg-slate-900 border border-sky-500/40 rounded-2xl p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">Hasil Agen Riset Materi (Fact Sheet)</span>
+                <h2 id="bpTitleDisplay" class="font-extrabold text-sm text-white"></h2>
+              </div>
+              <button id="btnRenderBlueprintTop" onclick="startRenderFromBlueprint()"
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-400 via-sky-400 to-amber-400 text-slate-950 font-extrabold text-xs shadow-lg hover:opacity-95">
+                2. Materi Sudah Nyambung — Render Video Sekarang!
+              </button>
+            </div>
+            <p id="bpCoreConcept" class="text-slate-200 leading-relaxed"></p>
+            <div class="bg-slate-950 rounded-xl p-3 space-y-1.5 border border-slate-800">
+              <div class="font-bold text-amber-300 text-[11px]">Rincian Materi / Langkah Konkret:</div>
+              <ul id="bpDetailedSteps" class="list-disc pl-4 space-y-1 text-slate-300"></ul>
+              <div class="pt-1 text-emerald-300"><b>Contoh Nyata:</b> <span id="bpConcreteExample"></span></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold text-pink-300 mb-1">Character Bible (Wujud Tokoh Utama — Konsisten):</label>
+                <textarea id="bpCharacterBibleInput" rows="2" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2 text-slate-200 font-mono text-[11px]"></textarea>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-sky-300 mb-1">World Anchor (Kunci Lokasi / Latar Utama):</label>
+                <textarea id="bpWorldAnchorInput" rows="2" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2 text-sky-200 font-mono text-[11px]"></textarea>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-amber-300 mb-1">Pertanyaan Closing Interaktif (Tampil di Akhir Video + Hold 1.25 dtk):</label>
+              <input id="bpClosingQuestionInput" type="text" class="w-full rounded-xl bg-slate-950 border border-amber-700/60 p-2 text-amber-200 font-semibold text-xs" />
+            </div>
+          </div>
+
+          <div id="bpEpisodeTabs" class="flex gap-2"></div>
+          <div id="bpScenesList" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- LEFT VIEW C: INSTANT IN-APP CINEMA REVIEW DECK -->
+      <div id="leftReviewView" class="hidden flex-1 overflow-y-auto p-4 max-h-[84vh]">
+        <div id="reviewEmptyState" class="p-8 border border-dashed border-slate-700 rounded-2xl text-center text-slate-400 text-xs space-y-2">
+          <div class="text-3xl">🎬</div>
+          <div class="font-bold text-white text-sm">Belum Ada Video untuk Di-Review</div>
+          <p>Klik <b>"2. Render Video Sesuai Blueprint"</b> di panel kanan, atau pilih salah satu video di tab <b>Meja QC</b>. Video akan langsung diputar otomatis di layar besar ini.</p>
+        </div>
+
+        <div id="reviewActiveDeck" class="hidden grid grid-cols-1 xl:grid-cols-12 gap-4 text-xs">
+          <!-- Left: Large 9:16 Cinema Player -->
+          <div class="xl:col-span-5 flex flex-col items-center bg-slate-950 border border-slate-800 rounded-2xl p-3 space-y-2.5">
+            <div class="w-full flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-extrabold text-[10px]">
+                REVIEW LANGSUNG (9:16)
+              </span>
+              <div id="reviewEpisodeSwitcher" class="flex gap-1"></div>
+            </div>
+
+            <video id="cinemaReviewPlayer" controls playsinline class="w-full max-h-[460px] rounded-xl bg-black border border-slate-700 shadow-2xl"></video>
+
+            <div class="w-full flex items-center justify-between gap-1.5 text-[10px]">
+              <div class="flex items-center gap-1">
+                <span class="text-slate-400">Kecepatan:</span>
+                <button type="button" onclick="setReviewSpeed(1.0)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-white font-bold">1x</button>
+                <button type="button" onclick="setReviewSpeed(1.25)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-white font-bold">1.25x</button>
+                <button type="button" onclick="setReviewSpeed(1.5)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-white font-bold">1.5x</button>
+              </div>
+              <a id="cinemaReviewDownload" href="#" download="video_review.mp4" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold">
+                Unduh MP4
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Scene Inspector, Quick Reroll & Instant Publish -->
+          <div class="xl:col-span-7 flex flex-col space-y-3">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span id="reviewSourceBadge" class="text-[10px] font-bold text-sky-400">STUDIO AI v14.1</span>
+                <span id="reviewStatusPill" class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-600 font-bold text-[10px]">SIAP REVIEW</span>
+              </div>
+              <h2 id="reviewVideoTitle" class="font-extrabold text-sm text-white"></h2>
+              <div id="reviewEngineSummary" class="text-[11px] text-emerald-400 font-semibold"></div>
+              <div id="reviewVisionDnaBadge" class="hidden text-[10px] text-sky-300 bg-sky-950/50 border border-sky-800/60 rounded-lg px-2 py-1"></div>
+              <div id="reviewMotionNotice" class="hidden text-[10px] text-amber-200 bg-amber-950/50 border border-amber-700/60 rounded-lg px-2.5 py-1.5 leading-relaxed"></div>
+            </div>
+
+            <!-- Scene-by-Scene Review & 1-Click Reroll -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-extrabold text-pink-300 text-[11px]">Rincian Adegan &amp; Gerakan:</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="flex items-center gap-1 text-[10px] text-emerald-300 bg-emerald-950/60 border border-emerald-700/60 px-2 py-0.5 rounded-lg cursor-pointer" title="Jika dicentang, upload +Veo MP4 akan mempertahankan suara dialog & lip-sync asli dari Veo">
+                    <input type="checkbox" id="optKeepVeoAudio" class="accent-emerald-400" checked />
+                    <span>Simpan Audio &amp; Lip-Sync Veo</span>
+                  </label>
+                  <button id="btnReassembleFinal" type="button" onclick="reassembleReviewVideo()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] shadow" title="Rakit ulang film final 1x pass setelah upload klip Veo">
+                    🎬 Rakit Film Final
+                  </button>
+                  <button id="btnRerollAllScenes" type="button" onclick="rerollAllScenesInReview()" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-pink-600 to-amber-500 hover:opacity-95 text-white font-extrabold text-[10px] shadow">
+                    Reroll Semua
+                  </button>
+                </div>
+              </div>
+              <div id="reviewScenesTimeline" class="space-y-2 max-h-[240px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- Quick Caption (Multi-Platform) & Approve/Publish Box -->
+            <div id="reviewActionBox" class="bg-slate-950 border border-emerald-500/40 rounded-2xl p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-extrabold text-emerald-300 text-[11px]">Caption Multi-Platform &amp; Publikasi:</span>
+                <div class="flex gap-1 text-[10px]">
+                  <button type="button" id="capTabFb" onclick="switchReviewCapTab('fb')" class="px-2 py-0.5 rounded bg-blue-600 text-white font-bold">FB + Komen 1</button>
+                  <button type="button" id="capTabTt" onclick="switchReviewCapTab('tt')" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-bold">TikTok</button>
+                  <button type="button" id="capTabIg" onclick="switchReviewCapTab('ig')" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-bold">IG Reels</button>
+                </div>
+              </div>
+              <div id="revCapPaneFb" class="space-y-1.5">
+                <textarea id="reviewCaptionInput" rows="2" placeholder="Caption Facebook Page..." class="w-full rounded-xl bg-slate-900 border border-slate-700 p-2 text-slate-200 text-[11px]"></textarea>
+                <input id="reviewFirstCommentInput" type="text" placeholder="Komentar pertama FB (pertanyaan / link affiliate)..." class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1 text-amber-200 text-[10px]" />
+              </div>
+              <div id="revCapPaneTt" class="hidden">
+                <textarea id="reviewTiktokCaptionInput" rows="2" placeholder="Caption TikTok..." class="w-full rounded-xl bg-slate-900 border border-slate-700 p-2 text-cyan-200 text-[11px]"></textarea>
+              </div>
+              <div id="revCapPaneIg" class="hidden">
+                <textarea id="reviewIgCaptionInput" rows="2" placeholder="Caption Instagram Reels..." class="w-full rounded-xl bg-slate-900 border border-slate-700 p-2 text-fuchsia-200 text-[11px]"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <div class="flex gap-3">
+                  <label class="flex items-center gap-1 text-blue-300 cursor-pointer"><input type="checkbox" id="revTargetFb" checked /> FB Page</label>
+                  <label class="flex items-center gap-1 text-cyan-300 cursor-pointer"><input type="checkbox" id="revTargetTt" checked /> TikTok</label>
+                  <label class="flex items-center gap-1 text-fuchsia-300 cursor-pointer"><input type="checkbox" id="revTargetIg" /> IG Reels</label>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" onclick="approveFromReviewDeck(false)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold">
+                    Tandai Lolos QC
+                  </button>
+                  <button type="button" onclick="approveFromReviewDeck(true)" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold shadow">
+                    Approve &amp; Tayangkan
+                  </button>
+                </div>
+              </div>
+              <div id="reviewPublishLog" class="text-[11px] text-amber-300 font-semibold"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Right Column: Controls, QC & Preview -->
+    <aside class="lg:col-span-5 xl:col-span-5 bg-slate-900/95 flex flex-col z-20 overflow-y-auto">
+
+      <!-- 5 Navigation Tabs -->
+      <div class="grid grid-cols-5 border-b border-slate-800 bg-slate-950 text-[10px] font-bold">
+        <button id="tabStudioBtn" onclick="switchTab('studio')" class="py-3 text-emerald-400 border-b-2 border-emerald-400">Riset & Buat</button>
+        <button id="tabEditBtn" onclick="switchTab('edit')" class="py-3 text-slate-400 hover:text-white">Edit HP</button>
+        <button id="tabAssetsBtn" onclick="switchTab('assets')" class="py-3 text-slate-400 hover:text-white">BGM/Aset</button>
+        <button id="tabAutopilotBtn" onclick="switchTab('autopilot')" class="py-3 text-slate-400 hover:text-white">Jadwal</button>
+        <button id="tabQcBtn" onclick="switchTab('qc')" class="py-3 text-rose-400 hover:text-rose-300">Meja QC (<span id="tabQcCount">0</span>)</button>
+      </div>
+
+      <!-- TAB 1: RISET MATERI & BUAT VIDEO (2 TAHAP) -->
+      <div id="panelStudio" class="p-4 flex flex-col gap-2.5 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-pink-400 mb-1">Gaya Visual AI (Bervariasi)</label>
+            <select id="visualStyleSelect" onchange="onVisualStyleChange()" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2 text-white font-semibold">
+              <option value="komik_2d">😂 Komik 2D Lucu (ala Si Nopal / Tahilalats • Remotion, tanpa GPU)</option>
+              <option value="cute_3d_chibi">3D Cute Chibi / Toy (Iklan Imut ala Grab / PopMart)</option>
+              <option value="real_engine_3d" selected>Real Engine 3D (Film TikTok / UE5 Sinematik)</option>
+              <option value="classic_cartoon_2d">Kartun Klasik Hidup (ala Tom &amp; Jerry / Doraemon)</option>
+              <option value="anime_comic">Anime Sinematik (Gerakan Hidup ala Ghibli / Shinkai)</option>
+              <option value="flat_2d">Video Animasi Gaya Flat 2D (Kurzgesagt / Modern)</option>
+              <option value="pixar_3d">3D Pixar / Toy Animation</option>
+              <option value="storybook_2d">2D Storybook / Kartun Ilustrasi</option>
+              <option value="claymation_3d">3D Claymation (Plastisin)</option>
+              <option value="cinematic_real">Live-Action Realistis (Manusia Nyata / Kamera 35mm)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-sky-400 mb-1">Format Produksi</label>
+            <select id="contentModeSelect" onchange="onContentModeChange()" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2 text-white font-semibold">
+              <option value="single_deep">1 Video Materi Mendalam</option>
+              <option value="veo_3shot">⭐ 3-Shot Veo Pro (24-30s • Gerak Realistis &amp; Lip-Sync Rp 0)</option>
+              <option value="series_3ep">Seri Bersambung (3 Episode)</option>
+              <option value="remix_link">Remix Link Konten Ramai</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[10px] font-bold text-amber-300 mb-1">Target Audiens</label>
+            <select id="audienceSelect" onchange="onAudienceChange()" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2 text-[11px] text-white font-semibold">
+              <option value="kids_tk_sd">Anak TK/SD</option>
+              <option value="teens">Remaja / Gen Z</option>
+              <option value="general_family">Umum / Keluarga</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-emerald-300 mb-1">Durasi / Video</label>
+            <select id="durationSelect" onchange="onDurationSelectChange()" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2 text-[11px] text-white font-semibold">
+              <option value="24">24-30 Detik (3 Shot Veo Pro)</option>
+              <option value="30" selected>30 Detik (8 Adegan • Ideal ZeroGPU)</option>
+              <option value="45">45 Detik (10 Adegan)</option>
+              <option value="60">60 Detik (10 Adegan)</option>
+              <option value="75">75 Detik (>1 Menit)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-300 mb-1">Suara Gemini TTS</label>
+            <select id="geminiVoiceSelect" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2 text-[11px] text-white font-semibold">
+              <option value="Kore">Kore (Ceria)</option>
+              <option value="Aoede">Aoede (Dongeng)</option>
+              <option value="Puck">Puck (Energik)</option>
+              <option value="Fenrir">Fenrir (Tegas)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="remixFieldsBox" class="hidden bg-sky-950/30 border border-sky-500/40 rounded-xl p-2.5 space-y-1.5">
+          <div class="text-[10px] font-bold text-sky-300">Link Konten Ramai (YouTube Shorts / TikTok / Reels):</div>
+          <input id="remixUrlInput" type="url" placeholder="https://www.youtube.com/shorts/..." class="w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white" />
+          <input id="remixNotesInput" type="text" placeholder="Catatan pola menarik dari link tersebut..." class="w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white" />
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-white mb-1">Ide Topik Utama:</label>
+          <input id="topicInput" type="text" placeholder="Misal: Cara berhitung penjumlahan 1-10 dengan contoh buah apel"
+            class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 focus:outline-none p-2.5 text-white font-semibold" />
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-amber-300 mb-1">Poin Wajib / Petunjuk Isi Materi (Agar 100% Nyambung):</label>
+          <textarea id="mustIncludeInput" rows="2" placeholder="Misal: Jelaskan langkah hitung jari, beri 2 contoh soal nyata (3+2=5 dan 4+3=7), lalu tutup dengan kuis kecil untuk anak."
+            class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none p-2 text-white"></textarea>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <select id="marketLangSelect" class="rounded-xl bg-slate-950 border border-slate-700 p-2 text-[11px] text-white font-semibold">
+            <option value="id">Bahasa Indonesia</option>
+            <option value="en">English (US)</option>
+          </select>
+          <select id="subjectModeSelect" class="rounded-xl bg-slate-950 border border-cyan-700/60 p-2 text-[11px] text-cyan-200 font-semibold" title="Pilih otomatis sesuai topik, fokus objek/mekanisme tanpa orang, karakter tokoh, atau hybrid per-adegan">
+            <option value="auto" selected>Subjek: Auto (Sesuai Topik)</option>
+            <option value="object_mechanism">⚙️ Objek / Mekanisme Saja (Tanpa Orang)</option>
+            <option value="character_acting">🧑 Dengan Tokoh / Karakter</option>
+            <option value="hybrid">🎬 Hybrid (Tokoh + Objek Per-Adegan)</option>
+          </select>
+          <select id="monetizationGoalSelect" onchange="document.getElementById('affiliateProductInput').classList.toggle('hidden', this.value !== 'affiliate')" class="rounded-xl bg-slate-950 border border-slate-700 p-2 text-[11px] text-white">
+            <option value="views">Target: Views & Share</option>
+            <option value="affiliate">Target: Affiliate</option>
+          </select>
+          <input id="affiliateProductInput" type="text" placeholder="Nama Produk Affiliate" class="hidden rounded-xl bg-slate-950 border border-slate-700 p-2 text-[11px] text-white" />
+        </div>
+
+        <div class="bg-slate-950/90 border border-indigo-700/40 rounded-xl px-3 py-2 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-[10px] font-extrabold text-indigo-300 uppercase">Mesin Render &amp; Polish (Otomatis Sesuai Style/Audiens):</label>
+            <span id="audienceRecBadge" class="text-[9px] text-amber-300 font-semibold">⭐ Cocok: 3D Chibi / Kartun 2D</span>
+          </div>
+          <select id="renderEngineSelect" onchange="onVisualStyleChange()" class="w-full rounded-lg bg-slate-900 border border-slate-700 p-1.5 text-[11px] text-white font-semibold">
+            <option value="auto" selected>Auto (2D/3D Lokal Sesuai Style • Optimal GPU Iris Xe, Rp 0)</option>
+            <option value="remotion_3d">Remotion 3D Real-Time (Three.js WebGL • Optimal Iris Xe, Rp 0)</option>
+            <option value="remotion">Remotion 2D Luwes (Anime/Kartun/Komik/Flat/Storybook • Rp 0)</option>
+            <option value="ai_cinema">AI Gambar/Video + Remotion 2.5D Cinema Polish (Cloud / Colab T4)</option>
+          </select>
+        </div>
+
+        <div id="motionModeBox" class="bg-slate-950/90 border border-emerald-700/40 rounded-xl px-3 py-2 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-[10px] font-extrabold text-emerald-300 uppercase">Mode Gerak Tanpa Colab (100% Lokal + Cloud Gratis):</label>
+            <span id="badgeEncoderMini" class="text-[9px] text-slate-400 font-mono">Encoder: ...</span>
+          </div>
+          <select id="motionModeSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 p-1.5 text-[11px] text-white font-semibold">
+            <option value="HERO_I2V_3BEAT" selected>Hero I2V (Opening/Klimaks/Closing) + 3-Beat Micro-Cut (Rekomendasi)</option>
+            <option value="THREE_BEAT_FAST">3-Beat Cinematic Micro-Cut Super Cepat (Nol Antrean ZeroGPU)</option>
+            <option value="FULL_I2V_ALL">Full ZeroGPU I2V Semua Adegan (Otomatis Fallback 3-Beat)</option>
+          </select>
+        </div>
+        <div id="komikModeInfoBox" class="hidden bg-amber-950/40 border border-amber-500/40 rounded-xl px-3 py-2 text-[11px] text-amber-200">
+          <b>Mode Karakter Unik (Remotion 2D &amp; 3D WebGL):</b> Setiap video otomatis membuat karakter &amp; bentuk tubuh baru (anti-kembar), bergerak luwes sesuai style pilihan langsung di laptop Iris Xe tanpa kuota AI video!
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-[11px]">
+          <label class="flex items-center gap-1.5 text-emerald-300 cursor-pointer" title="Karaoke aktif sorotan kuning per kata (ASS) di zona aman HP">
+            <input id="optShowSubtitles" type="checkbox" class="accent-emerald-400" checked />
+            <span>Karaoke ASS</span>
+          </label>
+          <label class="flex items-center gap-1.5 text-pink-300 cursor-pointer" title="Otomatis buat 3 pose/sudut kamera (~1.2 dtk/shot) agar bebas kesan slideshow tanpa Colab">
+            <input id="optEnableTwoBeat" type="checkbox" class="accent-pink-400" checked />
+            <span>3-Beat Micro-Cut</span>
+          </label>
+          <label class="flex items-center gap-1.5 text-sky-300 cursor-pointer" title="6 SFX sinematik + BGM mood audiens dengan Auto-Ducking asli">
+            <input id="optEnableSfx" type="checkbox" class="accent-sky-400" checked />
+            <span>SFX + Duck BGM</span>
+          </label>
+          <label class="flex items-center gap-1.5 text-amber-300 cursor-pointer" title="Color grading film, ketajaman ekstra & vignette halus agar visual terasa nyata">
+            <input id="optEnableCinemaGrade" type="checkbox" class="accent-amber-400" checked />
+            <span>Cinema Grade</span>
+          </label>
+          <label class="flex items-center gap-1.5 text-slate-400 cursor-pointer" title="Biarkan mati agar video bersih ala film tanpa teks di atas kepala">
+            <input id="optShowTopTitle" type="checkbox" class="accent-amber-400" />
+            <span>Judul Atas</span>
+          </label>
+        </div>
+
+<div class="grid grid-cols-1 gap-2 pt-1">
+          <button id="btnResearch" onclick="runResearchStage()"
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:opacity-95 text-white font-extrabold text-sm shadow-lg transition">
+            1. Riset Materi & Susun Blueprint (Cek Dulu!)
+          </button>
+          <button id="btnRenderStage" onclick="startRenderFromBlueprint()" disabled
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 via-amber-400 to-pink-500 disabled:opacity-35 text-slate-950 font-extrabold text-sm shadow-lg transition">
+            2. Render Video Sesuai Blueprint &rarr; Meja QC
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 2: EDIT VIDEO HP -->
+      <div id="panelEdit" class="hidden p-4 flex flex-col gap-2.5 text-xs">
+        <div class="bg-pink-950/30 border border-pink-500/40 rounded-xl p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-pink-300">Rekaman Video HP Anda</span>
+            <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-pink-500 text-slate-950 font-extrabold text-[11px]">
+              + Upload Video HP
+              <input type="file" accept="video/*" multiple class="hidden" onchange="uploadAssetFiles('raw', this.files)" />
+            </label>
+          </div>
+          <div id="rawVideoList" class="space-y-1 max-h-24 overflow-y-auto text-[11px]"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="editColorSelect" class="rounded-xl bg-slate-950 border border-slate-700 p-2 text-white">
+            <option value="makeup_glow">Makeup Glow (Cerah)</option>
+            <option value="vivid_product">Vivid Produk</option>
+            <option value="natural_clean">Natural Clean</option>
+          </select>
+          <select id="editSpeedSelect" class="rounded-xl bg-slate-950 border border-slate-700 p-2 text-white">
+            <option value="1.15">1.15x + Jump-Cut</option>
+            <option value="1.30">1.30x Cepat</option>
+            <option value="1.0">1.0x Normal</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="editAudioModeSelect" class="rounded-xl bg-slate-950 border border-slate-700 p-2 text-white">
+            <option value="ai_voiceover">Gemini TTS Full</option>
+            <option value="mix_both">Suara Asli + Gemini TTS</option>
+            <option value="original_audio">Suara Asli Saja</option>
+          </select>
+          <input id="editProductInput" type="text" placeholder="Produk Affiliate (Opsional)" class="rounded-xl bg-slate-950 border border-slate-700 p-2 text-white" />
+        </div>
+        <input id="editTopicInput" type="text" placeholder="Topik video HP Anda..." class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2 text-white" />
+        <button id="btnEditRaw" onclick="startEditRawVideo()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-amber-400 text-slate-950 font-extrabold text-sm">
+          Auto-Edit Video HP &rarr; Meja QC
+        </button>
+      </div>
+
+      <!-- TAB 3: BGM & ASET -->
+      <div id="panelAssets" class="hidden p-4 flex flex-col gap-3 text-xs">
+        <div class="bg-sky-950/30 border border-sky-500/40 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-extrabold text-sky-300">Musik Latar Bebas Hak Cipta (BGM Auto-Ducking)</div>
+              <div class="text-[10px] text-slate-300">Diputar lembut (14%) di bawah suara narator Gemini TTS.</div>
+            </div>
+            <label class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-extrabold text-[10px]">
+              + Upload MP3
+              <input type="file" accept="audio/*" multiple class="hidden" onchange="uploadAssetFiles('bgm', this.files)" />
+            </label>
+          </div>
+          <div id="bgmList" class="space-y-1 max-h-32 overflow-y-auto text-[11px]"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: JADWAL AUTO-PILOT -> MEJA QC -->
+      <div id="panelAutopilot" class="hidden p-4 flex flex-col gap-2.5 text-xs">
+        <label class="flex items-center justify-between bg-emerald-950/40 border border-emerald-600/50 rounded-xl p-2.5 cursor-pointer">
+          <div>
+            <div class="font-extrabold text-emerald-300">Auto-Pilot Deep Research &rarr; Meja QC</div>
+            <div class="text-[10px] text-slate-300">Otomatis riset + render visual AI sesuai jadwal, lalu tunggu QC istri</div>
+          </div>
+          <input id="apEnabledToggle" type="checkbox" class="w-5 h-5 accent-emerald-400" />
+        </label>
+        <div class="grid grid-cols-3 gap-2">
+          <input id="apSchedulesInput" type="text" placeholder="07:00, 12:00, 19:00" class="rounded-xl bg-slate-950 border border-slate-700 p-2 text-white font-mono text-[11px]" />
+          <select id="apAudienceSelect" class="rounded-xl bg-slate-950 border border-slate-700 p-2 text-white text-[11px]">
+            <option value="kids_tk_sd">Anak TK/SD</option>
+            <option value="teens">Remaja / Gen Z</option>
+            <option value="general_family">Umum / Keluarga</option>
+          </select>
+          <select id="apVisualStyleSelect" class="rounded-xl bg-slate-950 border border-slate-700 p-2 text-white text-[11px]">
+            <option value="komik_2d">Komik 2D Lucu (Remotion)</option>
+            <option value="cute_3d_chibi">3D Cute Chibi (Iklan Imut)</option>
+            <option value="real_engine_3d">Real Engine 3D (Film TikTok/UE5)</option>
+            <option value="classic_cartoon_2d">Kartun Klasik (Tom &amp; Jerry / Doraemon)</option>
+            <option value="anime_comic">Anime Sinematik (Ghibli / Shinkai)</option>
+            <option value="flat_2d">Video Animasi Gaya Flat 2D</option>
+            <option value="pixar_3d">3D Pixar / Toy</option>
+            <option value="storybook_2d">2D Storybook</option>
+            <option value="claymation_3d">3D Claymation</option>
+            <option value="cinematic_real">Cinematic Realistic</option>
+          </select>
+        </div>
+        <input id="apNicheInput" type="text" placeholder="Niche konten harian" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2 text-white" />
+        <textarea id="apQueueTextarea" rows="3" placeholder="Antrean ide harian dari Dafa (1 baris = 1 video)" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2 text-white"></textarea>
+        <div class="flex gap-2">
+          <button onclick="saveAutopilotConfig()" class="flex-1 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold">Simpan Jadwal</button>
+          <button onclick="runAutopilotNow()" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-600 font-bold text-amber-300">Tes 1x</button>
+        </div>
+        <div id="apSaveMsg" class="text-center text-emerald-400 font-semibold"></div>
+      </div>
+
+      <!-- TAB 5: MEJA QC v12 (FACT SHEET + REROLL PER ADEGAN + APPROVE) -->
+      <div id="panelQc" class="hidden p-4 flex flex-col gap-2.5 text-xs max-h-[430px] overflow-y-auto">
+        <div class="flex items-center justify-between gap-2 bg-rose-950/40 border border-rose-500/40 rounded-xl p-2.5 text-[11px] text-rose-200">
+          <div><b>Meja QC v12:</b> Gambar sementara otomatis dibersihkan pasca-render MP4.</div>
+          <button type="button" onclick="cleanupOldImages(this)" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-amber-500/50 text-amber-300 font-bold text-[10px]">🧹 Bersihkan Gambar Lama</button>
+        </div>
+        <div id="qcQueueList" class="space-y-3"></div>
+      </div>
+
+      <!-- Shared Video Player Preview -->
+      <div class="border-t border-slate-800 p-4 pt-3 flex-1 flex flex-col">
+        <div class="flex items-center justify-between mb-1.5">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Preview Video (9:16)</span>
+            <div id="partTabs" class="flex gap-1"></div>
+          </div>
+          <a id="downloadLink" href="#" download="studio_v12_gemini.mp4" class="hidden text-xs font-bold text-amber-400 hover:underline">Unduh MP4</a>
+        </div>
+        <div id="videoPlaceholder" class="flex-1 min-h-[140px] rounded-xl border border-dashed border-slate-700 bg-slate-950/60 flex flex-col items-center justify-center text-center p-3 text-xs text-slate-500">
+          Video 9:16 dengan Visual AI Nyata & Narasi Sinkron Per Adegan akan muncul di sini.
+        </div>
+        <video id="videoPlayer" controls class="hidden w-full max-h-[260px] rounded-xl bg-black border border-slate-700"></video>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-5 space-y-3 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="font-extrabold text-base text-white">Pengaturan Google Gemini API & Akun Publikasi</h2>
+        <button onclick="closeSettings()" class="text-slate-400 hover:text-white text-lg">&times;</button>
+      </div>
+
+      <div class="bg-slate-950/90 border border-emerald-500/40 rounded-xl p-3 space-y-2">
+        <div class="text-xs font-extrabold text-emerald-300">1. Google Gemini API Key (Untuk Riset, Gambar AI & Suara TTS)</div>
+        <input id="cfgGeminiKey" type="password" placeholder="API Key Utama (AIzaSy... dari aistudio.google.com)" class="w-full rounded-lg bg-slate-900 border border-slate-700 p-2 text-xs text-white" />
+        <div>
+          <label class="block text-[10px] text-slate-400 mb-1">Opsional: Kolam Multi-Key Rotasi Tim (pisahkan dengan koma agar bebas limit 429)</label>
+          <textarea id="cfgGeminiKeysPool" rows="2" placeholder="AIzaSyKeyTim1, AIzaSyKeyTim2, AIzaSyKeyTim3" class="w-full rounded-lg bg-slate-900 border border-slate-700 p-2 text-xs text-white font-mono"></textarea>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[10px] text-amber-300 font-bold mb-1">Model Otak (Sutradara &amp; Art Director)</label>
+            <select id="cfgGeminiProModel" class="w-full rounded-lg bg-slate-900 border border-amber-600/60 p-2 text-[11px] text-amber-200 font-bold">
+              <option value="gemini-4-neon" selected>gemini-4-neon (Flagship Cepat Gemini 4 — Rekomendasi)</option>
+              <option value="gemini-4-carbon">gemini-4-carbon (Reasoning Terkuat Gemini 4)</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash (Stabil &amp; Hemat Kuota)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">Model Cepat (Vision QC &amp; DNA Lock)</label>
+            <select id="cfgGeminiTextModel" class="w-full rounded-lg bg-slate-900 border border-slate-700 p-2 text-[11px] text-white">
+              <option value="gemini-3.8-flash" selected>gemini-3.8-flash (Tajam &amp; Akurat)</option>
+              <option value="gemini-3.8-flash-lite">gemini-3.8-flash-lite (Super Hemat)</option>
+              <option value="gemini-4-neon">gemini-4-neon (Gemini 4 Vision)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">Model Gambar AI Gemini</label>
+            <select id="cfgGeminiImageModel" class="w-full rounded-lg bg-slate-900 border border-slate-700 p-2 text-[11px] text-white">
+              <option value="gemini-nano-banana-3" selected>gemini-nano-banana-3 (Terbaru — Rekomendasi)</option>
+              <option value="gemini-nano-banana-2.1">gemini-nano-banana-2.1 (Cepat)</option>
+              <option value="gemini-3-pro-image">gemini-3-pro-image (Nano Banana Pro)</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 bg-slate-900/70 border border-amber-500/30 rounded-lg px-2.5 py-1.5 text-[10px]">
+          <label class="flex items-center gap-1.5 text-amber-300 cursor-pointer">
+            <input id="cfgEnableProPromptCompiler" type="checkbox" class="accent-amber-400" checked />
+            <span>2-Pass Pro Art Director Prompt Compiler</span>
+          </label>
+          <label class="flex items-center gap-1.5 text-sky-300 cursor-pointer">
+            <input id="cfgEnableVisionDnaLock" type="checkbox" class="accent-sky-400" checked />
+            <span>Vision DNA Character Lock (Scene #1 &rarr; #2..N)</span>
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] text-sky-300 font-bold mb-1">Sumber Visual Gratis (Anti 404/402)</label>
+            <select id="cfgVisualSourceMode" class="w-full rounded-lg bg-slate-900 border border-slate-700 p-2 text-xs text-white">
+              <option value="AI_ANIMATION_I2V">True Motion AI Animation (I2V Gratis — Rekomendasi)</option>
+              <option value="AUTO_FREE_VIDEO_FIRST">Auto Video Pexels + AI Gratis</option>
+              <option value="PEXELS_VIDEO_ONLY">Khusus Video HD Gratis (Pexels)</option>
+              <option value="CLOUDFLARE_FLUX_FREE">Khusus Gambar AI Flux (Cloudflare Free)</option>
+              <option value="GEMINI_IMAGE_FREE">Khusus Gambar AI Gemini</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">Mode Suara (TTS)</label>
+            <select id="cfgTtsMode" class="w-full rounded-lg bg-slate-900 border border-slate-700 p-2 text-xs text-white">
+              <option value="HYBRID_TTS">HYBRID_TTS (Gemini TTS -> Edge -> SAPI)</option>
+              <option value="GEMINI_TTS">GEMINI_TTS (Hanya Google AI Studio)</option>
+              <option value="WINDOWS_SAPI">WINDOWS_SAPI (Offline Windows)</option>
+            </select>
+          </div>
+        </div>
+        <div class="bg-slate-900/90 border border-sky-500/30 rounded-lg p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-[10px] font-bold text-sky-300">Kunci Visual Gratis (Tersimpan Permanen di .env):</div>
+            <div id="visualKeyBadges" class="text-[10px] text-slate-400"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="cfgPexelsKey" type="password" placeholder="Pexels API Key (opsional)" class="rounded bg-slate-950 border border-slate-700 p-1.5 text-[11px] text-white" />
+            <input id="cfgPixabayKey" type="password" placeholder="Pixabay API Key Gratis (pengganti Pexels)" class="rounded bg-slate-950 border border-emerald-700/60 p-1.5 text-[11px] text-emerald-200" />
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="cfgCfAccountId" type="text" placeholder="Cloudflare Account ID (32 karakter hex)" class="rounded bg-slate-950 border border-slate-700 p-1.5 text-[11px] text-white" />
+            <input id="cfgCfToken" type="password" placeholder="Cloudflare API Token (Workers AI)" class="rounded bg-slate-950 border border-slate-700 p-1.5 text-[11px] text-white" />
+          </div>
+          <input id="cfgHfToken" type="password" placeholder="Hugging Face Token Utama Gratis (hf_...)" class="w-full rounded bg-slate-950 border border-slate-700 p-1.5 text-[11px] text-white" />
+          <input id="cfgHfTokensPool" type="text" placeholder="Opsional: Pool Multi-Token HF Gratis (hf_akun1, hf_akun2 — perbanyak kuota ZeroGPU Rp 0!)" class="w-full rounded bg-slate-950 border border-emerald-700/60 p-1.5 text-[11px] text-emerald-200 font-mono" />
+          <div class="grid grid-cols-2 gap-1.5">
+            <select id="cfgHfVideoSpace" class="rounded bg-slate-950 border border-amber-600/60 p-1.5 text-[11px] text-amber-200 font-semibold">
+              <option value="zerogpu-aoti/wan2-2-fp8da-aoti-faster" selected>Wan 2.2 14B 6-Step Fast (ZeroGPU Terbaru)</option>
+              <option value="Lightricks/ltx-2-distilled">LTX-2.5 Distilled (Audio-Driven I2V)</option>
+              <option value="Wan-AI/Wan2.2-TI2V-5B">Wan 2.2 TI2V-5B (Ringan &amp; Cepat)</option>
+              <option value="Wan-AI/Wan2.2-I2V-A14B">Wan 2.2 MoE 14B (Kualitas Tinggi)</option>
+            </select>
+            <input id="cfgColabVideoUrl" type="text" placeholder="(Opsional: URL Tunnel GPU T4 Colab v26)" class="rounded bg-slate-950 border border-slate-800 p-1.5 text-[11px] text-slate-400 font-mono" />
+          </div>
+          <label class="flex items-center gap-2 text-[10px] text-amber-300 pt-1 cursor-pointer">
+            <input id="cfgAutoVisualQc" type="checkbox" class="accent-amber-400" checked />
+            Aktifkan Auto-QC Gambar via Gemini Vision Gratis (otomatis ulangi gambar jika kepala terpotong atau cacat)
+          </label>
+          <label class="flex items-center gap-2 text-[10px] text-emerald-300 pt-0.5 cursor-pointer">
+            <input id="cfgAllowOfflineFallback" type="checkbox" class="accent-emerald-400" checked />
+            Mode Anti-Gagal (Zero-Stop): Jika semua API visual sedang limit/error, tetap lanjut render pakai Continuity Reuse / Stylized Card
+          </label>
+          <label class="flex items-center gap-2 text-[10px] text-slate-400 pt-0.5 cursor-pointer">
+            <input id="cfgUseHwEncoder" type="checkbox" class="accent-sky-400" />
+            Aktifkan Hardware GPU Encoder NVENC/QSV (biarkan mati untuk mode aman anti-blank libx264)
+          </label>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button type="button" onclick="testGeminiConnection()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">Tes Koneksi Gemini API</button>
+          <button type="button" onclick="testVisualConnections()" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-[11px]">Tes Koneksi Visual (Pexels/CF/HF)</button>
+          <span id="testGeminiResult" class="text-[11px] text-slate-300"></span>
+        </div>
+        <div id="testVisualResult" class="hidden text-[10px] bg-slate-950 border border-slate-700 rounded-lg p-2 space-y-1 font-mono"></div>
+      </div>
+
+      <div class="border-t border-slate-800 pt-2 space-y-2">
+        <div class="text-xs font-bold text-blue-400">2. Akun Publikasi Setelah Lolos QC (FB Page, TikTok & IG Reels)</div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="cfgFbPageId" type="text" placeholder="Facebook Page ID" class="rounded-lg bg-slate-950 border border-slate-700 p-2 text-xs text-white" />
+          <input id="cfgFbToken" type="password" placeholder="FB Page Access Token" class="rounded-lg bg-slate-950 border border-slate-700 p-2 text-xs text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="cfgIgUserId" type="text" placeholder="Instagram Business User ID" class="rounded-lg bg-slate-950 border border-slate-700 p-2 text-xs text-white" />
+          <input id="cfgIgToken" type="password" placeholder="IG Token (kosongkan jika sama dg FB)" class="rounded-lg bg-slate-950 border border-slate-700 p-2 text-xs text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="cfgTiktokToken" type="password" placeholder="TikTok Access Token" class="rounded-lg bg-slate-950 border border-slate-700 p-2 text-xs text-white" />
+          <select id="cfgTiktokMode" class="rounded-lg bg-slate-950 border border-slate-700 p-2 text-xs text-white">
+            <option value="INBOX_DRAFT">TikTok Inbox Draft (Rekomendasi)</option>
+            <option value="DIRECT_POST">TikTok Direct Post Publik</option>
+          </select>
+        </div>
+        <label class="flex items-center gap-2 text-xs text-amber-200 pt-1 cursor-pointer">
+          <input id="cfgMarkAsAigc" type="checkbox" class="accent-amber-400" checked />
+          Otomatis kirim label <b>is_aigc / is_ai_generated</b> ke TikTok & IG Reels
+        </label>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+        <div class="flex gap-1.5">
+          <a href="/api/vault/export" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-sky-300">
+            Export Cadangan Key (.json)
+          </a>
+          <label class="cursor-pointer px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-amber-300">
+            Import Key (.json)
+            <input type="file" accept=".json" class="hidden" onchange="importVaultFile(this.files[0])" />
+          </label>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="closeSettings()" class="px-4 py-2 rounded-lg bg-slate-800 text-xs text-slate-300">Batal</button>
+          <button onclick="saveSettings()" class="px-4 py-2 rounded-lg bg-emerald-500 text-xs font-extrabold text-slate-950">Simpan ke .env &amp; Vault</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reroll 1 Scene Modal -->
+  <div id="rerollModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-3 text-xs">
+      <div class="flex items-center justify-between">
+        <h3 id="rerollModalTitle" class="font-extrabold text-sm text-white">Ganti Gambar Adegan</h3>
+        <button onclick="closeRerollModal()" class="text-slate-400 hover:text-white text-lg">&times;</button>
+      </div>
+      <div>
+        <label class="block text-[10px] font-bold text-amber-300 mb-1">Teks Penjelas di Layar:</label>
+        <input id="rerollOnScreenInput" type="text" class="w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white" />
+      </div>
+      <div>
+        <label class="block text-[10px] font-bold text-pink-300 mb-1">Prompt Keyframe Visual AI (Bahasa Inggris):</label>
+        <textarea id="rerollPromptInput" rows="3" class="w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white font-mono text-[11px]"></textarea>
+      </div>
+      <div>
+        <label class="block text-[10px] font-bold text-cyan-300 mb-1">Motion Prompt — Gerakan Karakter &amp; Kamera (I2V):</label>
+        <textarea id="rerollMotionPromptInput" rows="2" class="w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-cyan-200 font-mono text-[11px]"></textarea>
+      </div>
+      <div>
+        <label class="block text-[10px] font-bold text-sky-300 mb-1">Gerak Kamera:</label>
+        <select id="rerollMotionSelect" class="w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white">
+          <option value="zoom_in">Zoom In Halus</option>
+          <option value="zoom_out">Zoom Out Halus</option>
+          <option value="pan_right">Pan Kanan</option>
+          <option value="pan_left">Pan Kiri</option>
+        </select>
+      </div>
+      <div id="rerollStatusMsg" class="text-amber-300 font-semibold"></div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button onclick="closeRerollModal()" class="px-3 py-2 rounded-lg bg-slate-800 text-slate-300">Batal</button>
+        <button id="btnConfirmReroll" onclick="confirmRerollScene()" class="px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-extrabold">
+          Generate Ulang & Rakit MP4
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal Mini GPU T4 Colab (Opsional untuk Video Panjang 60-75s Full 24fps Gratis) -->
+  <div id="gpuT4Modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-slate-900 border border-amber-500/40 shadow-2xl overflow-hidden text-xs">
+      <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+        <div class="font-extrabold text-amber-300 text-sm">⚡ Akselerator Gerak Penuh 24fps (GPU T4 Colab — Rp 0)</div>
+        <button type="button" onclick="closeGpuT4Modal()" class="text-slate-400 hover:text-white text-base font-bold">&times;</button>
+      </div>
+      <div class="p-4 space-y-3 text-slate-300">
+        <p class="leading-relaxed text-[11px]">
+          <b>Kapan perlu pakai ini?</b> Jika Anda ingin membuat video panjang <b>60–75 detik (10–14 adegan)</b> di mana <b>semua adegan otomatis bergerak 24fps</b> tanpa memakai jatah 3 video/hari Gemini Pro.
+          Jika Anda cukup dengan <b>Mode 3-Shot Veo Pro (24–30 detik)</b>, kolom ini bisa dibiarkan kosong.
+        </p>
+        <div class="flex items-center justify-between gap-2 bg-amber-950/30 border border-amber-600/40 rounded-xl p-2.5">
+          <span class="text-[11px] text-amber-200">Notebook sudah tersimpan di Google Drive kamu (tidak perlu upload ulang):</span>
+          <a href="https://colab.research.google.com/drive/1n4tA3PRay7FnyGuGJSiCz-tqZIXd1NPO" target="_blank" rel="noopener"
+            class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px]">
+            🔗 Buka Colab T4 Saya
+          </a>
+        </div>
+        <ol class="list-decimal list-inside space-y-1 text-[11px] text-slate-300 bg-slate-950 border border-slate-800 rounded-xl p-3">
+          <li>Klik tombol <b>🔗 Buka Colab T4 Saya</b> di atas (atau unggah <code class="text-amber-300">colab_gpu_gratis/Studio_AI_TrueMotion_I2V_T4_v26.ipynb</code>).</li>
+          <li>Pilih <b>Connect GPU (T4)</b>, lalu tekan <b>Ctrl + F9 (Run All)</b>.</li>
+          <li>Salin URL <code class="text-emerald-300">https://xxxx.trycloudflare.com</code> dari Sel 3 lalu tempel di bawah ini:</li>
+        </ol>
+        <div class="flex gap-2">
+          <input id="gpuT4UrlInput" type="text" placeholder="https://xxxx.trycloudflare.com (kosongkan untuk matikan)" class="flex-1 rounded-xl bg-slate-950 border border-slate-700 p-2 text-emerald-300 font-mono text-[11px]" />
+          <button type="button" onclick="saveAndTestGpuT4()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px]">Simpan &amp; Tes</button>
+        </div>
+        <div id="gpuT4StatusMsg" class="text-[11px] font-semibold text-amber-300"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('fileProtocolWarning').classList.remove('hidden');
+    }
+
+    let currentBlueprint = null;
+    let activeBpEpIdx = 0;
+    let producedList = [];
+    let qcItems = [];
+    let rerollCtx = { qcId: '', sceneNumber: 1 };
+
+    let activeReviewItem = null;
+
+    function setLeftView(view) {
+      document.getElementById('leftOfficeView').classList.toggle('hidden', view !== 'office');
+      document.getElementById('leftBlueprintView').classList.toggle('hidden', view !== 'blueprint');
+      document.getElementById('leftReviewView').classList.toggle('hidden', view !== 'review');
+      document.getElementById('viewOfficeBtn').className = view === 'office'
+        ? 'px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold'
+        : 'px-3 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-bold';
+      document.getElementById('viewBlueprintBtn').className = view === 'blueprint'
+        ? 'px-3 py-1 rounded-lg bg-sky-500 text-slate-950 font-extrabold'
+        : 'px-3 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-bold';
+      document.getElementById('viewReviewBtn').className = view === 'review'
+        ? 'px-3 py-1 rounded-lg bg-emerald-400 text-slate-950 font-extrabold'
+        : 'px-3 py-1 rounded-lg bg-slate-800 text-emerald-300 hover:text-white font-extrabold border border-emerald-500/40';
+      if (window.office3dCtrl) window.office3dCtrl.setVisible(view === 'office');
+    }
+
+    function onAudienceChange() {
+      const aud = document.getElementById('audienceSelect')?.value || 'kids_tk_sd';
+      const badge = document.getElementById('audienceRecBadge');
+      if (badge) {
+        if (aud === 'kids_tk_sd') badge.textContent = '⭐ Cocok: 3D Cute Chibi / Kartun 2D Ceria';
+        else if (aud === 'teens') badge.textContent = '⭐ Cocok: Komik 2D / Anime Sinematik / AI Drama';
+        else badge.textContent = '⭐ Cocok: Komik 2D Berkas / 3D Pixar Hangat';
+      }
+      onVisualStyleChange();
+    }
+
+    function onVisualStyleChange() {
+      const style = document.getElementById('visualStyleSelect')?.value;
+      const eng = document.getElementById('renderEngineSelect')?.value || 'auto';
+      const is3D = ['pixar_3d', 'cute_3d_chibi', 'real_engine_3d', 'claymation_3d'].includes(style);
+      const isLocalActor = eng === 'remotion' || eng === 'remotion_3d' || (eng === 'auto' && style !== 'cinematic_real');
+      const motionBox = document.getElementById('motionModeBox');
+      const komikInfo = document.getElementById('komikModeInfoBox');
+      if (motionBox) motionBox.classList.toggle('hidden', isLocalActor);
+      if (komikInfo) {
+        komikInfo.classList.toggle('hidden', !isLocalActor);
+        if (isLocalActor) {
+          komikInfo.innerHTML = (is3D || eng === 'remotion_3d')
+            ? '<b>Mode 3D Real-Time WebGL (Optimal Intel Iris Xe • Rp 0):</b> Karakter 3D berartikulasi penuh dengan bentuk tubuh &amp; baju unik per video, material/lighting sesuai pilihan (Pixar / Chibi / UE5 / Claymation 12fps), tanpa antrean Colab!'
+            : '<b>Mode Animasi 2D Luwes (Remotion • Rp 0):</b> Karakter &amp; bentuk tubuh baru di setiap video, gaya gambar otomatis mengikuti pilihan (Anime / Kartun Klasik / Flat Kurzgesagt / Storybook / Komik 2D)!';
+        }
+      }
+    }
+
+    function onContentModeChange() {
+      const modeSel = document.getElementById('contentModeSelect');
+      const durSel = document.getElementById('durationSelect');
+      if (modeSel && durSel && modeSel.value === 'veo_3shot') {
+        durSel.value = '24';
+      }
+      toggleRemixFields();
+    }
+
+    function onDurationSelectChange() {
+      const modeSel = document.getElementById('contentModeSelect');
+      const durSel = document.getElementById('durationSelect');
+      if (modeSel && durSel && durSel.value === '24' && modeSel.value === 'single_deep') {
+        modeSel.value = 'veo_3shot';
+      }
+    }
+
+    function copyVeoPromptForScene(qcId, sceneNumber) {
+      const item = (activeReviewItem && (activeReviewItem.qcId === qcId || activeReviewItem.subJobId === qcId))
+        ? activeReviewItem
+        : qcItems.find((q) => q.qcId === qcId);
+      const sc = (item?.scenesMeta || []).find((s) => Number(s.sceneNumber) === Number(sceneNumber));
+      if (!sc) return;
+      const dialogueHint = sc.spokenLine ? ` Character speaks naturally with lip-sync: "${sc.spokenLine}".` : '';
+      const veoTxt = (sc.veoPrompt && sc.veoPrompt.trim().length > 20)
+        ? sc.veoPrompt.trim()
+        : `Animate this vertical 9:16 keyframe cleanly with fluid 24fps film motion. Style: ${item.visualStyleLabel || 'Cinematic'}. Action: ${sc.motionPrompt || sc.visualPrompt}.${dialogueHint} Keep character face and outfit 100% consistent. No text, no watermark.`;
+      navigator.clipboard?.writeText(veoTxt).then(() => {
+        document.getElementById('studioStatusText').textContent = `Prompt Veo Adegan #${sceneNumber} disalin! Gunakan di Gemini Pro (jatah 3 video/hari) lalu klik +Veo MP4.`;
+      }).catch(() => alert(veoTxt));
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function uploadVeoClipForScene(qcId, sceneNumber, inputEl) {
+      const file = inputEl?.files?.[0];
+      if (!file) return;
+      const totalScenes = activeReviewItem?.scenesMeta?.length || 1;
+      const skipAssemble = totalScenes > 1 ? '1' : '0';
+      const keepAudio = document.getElementById('optKeepVeoAudio')?.checked !== false ? '1' : '0';
+      document.getElementById('studioStatusText').textContent = `Memasang klip Veo Pro ke Adegan #${sceneNumber} (${keepAudio === '1' ? 'dengan Audio & Lip-Sync Veo' : 'dengan Suara TTS'})...`;
+      try {
+        const res = await fetch(`/api/qc/replace-scene-video/${encodeURIComponent(qcId)}/${sceneNumber}?keepAudio=${keepAudio}&skipAssemble=${skipAssemble}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/octet-stream' },
+          body: file
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Gagal memasang klip Veo.');
+        document.getElementById('studioStatusText').textContent = data.message;
+        await refreshStatus();
+        if (data.item) openCinemaReviewDeck(data.item, true);
+      } catch (e) {
+        alert('Kendala Upload Veo MP4: ' + e.message);
+      } finally {
+        if (inputEl) inputEl.value = '';
+      }
+    }
+
+    function openGpuT4Modal() {
+      const m = document.getElementById('gpuT4Modal');
+      if (m) m.classList.remove('hidden');
+      const cur = document.getElementById('cfgColabVideoUrl')?.value || '';
+      const inp = document.getElementById('gpuT4UrlInput');
+      if (inp && cur) inp.value = cur;
+    }
+
+    function closeGpuT4Modal() {
+      const m = document.getElementById('gpuT4Modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    async function saveAndTestGpuT4() {
+      const url = (document.getElementById('gpuT4UrlInput')?.value || '').trim();
+      const msgEl = document.getElementById('gpuT4StatusMsg');
+      if (msgEl) msgEl.textContent = 'Menghubungkan & menguji GPU T4 Colab...';
+      try {
+        const res = await fetch('/api/colab/check', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ colabVideoApiUrl: url })
+        });
+        const data = await res.json();
+        if (msgEl) msgEl.textContent = data.message || (data.online ? 'GPU T4 ONLINE!' : 'Tidak terhubung.');
+        if (document.getElementById('cfgColabVideoUrl')) document.getElementById('cfgColabVideoUrl').value = url;
+        const btn = document.getElementById('btnGpuT4Status');
+        if (btn) {
+          if (data.online) {
+            btn.textContent = '⚡ GPU T4: ONLINE 24FPS';
+            btn.className = 'px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500 font-extrabold transition';
+          } else {
+            btn.textContent = '⚡ GPU T4: Standby';
+            btn.className = 'px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-700/60 font-bold transition';
+          }
+        }
+      } catch (e) {
+        if (msgEl) msgEl.textContent = 'Gagal mengecek GPU T4: ' + e.message;
+      }
+    }
+
+    async function reassembleReviewVideo() {
+      if (!activeReviewItem) return;
+      const qcId = activeReviewItem.qcId || activeReviewItem.subJobId;
+      const btn = document.getElementById('btnReassembleFinal');
+      if (btn) { btn.disabled = true; btn.textContent = 'Merakit...'; }
+      document.getElementById('studioStatusText').textContent = 'Merakit ulang film final dengan transisi cepat & audio sinkron...';
+      try {
+        const res = await fetch(`/api/qc/reassemble/${encodeURIComponent(qcId)}`, { method: 'POST' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Gagal merakit ulang.');
+        document.getElementById('studioStatusText').textContent = data.message;
+        await refreshStatus();
+        if (data.item) openCinemaReviewDeck(data.item, true);
+      } catch (e) {
+        alert('Kendala Rakit Ulang: ' + e.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🎬 Rakit Film Final'; }
+      }
+    }
+
+    function setReviewSpeed(spd) {
+      const v = document.getElementById('cinemaReviewPlayer');
+      if (v) v.playbackRate = spd;
+    }
+
+    function openCinemaReviewDeck(item, switchStage = true) {
+      if (!item) return;
+      activeReviewItem = item;
+      const qcId = item.qcId || item.subJobId;
+      document.getElementById('reviewReadyDot').classList.remove('hidden');
+      document.getElementById('reviewEmptyState').classList.add('hidden');
+      document.getElementById('reviewActiveDeck').classList.remove('hidden');
+
+      const player = document.getElementById('cinemaReviewPlayer');
+      player.src = item.videoUrl + '?t=' + Date.now();
+      player.load();
+      player.play().catch(() => {});
+
+      const dl = document.getElementById('cinemaReviewDownload');
+      dl.href = item.videoUrl;
+      dl.download = `${qcId}.mp4`;
+
+      document.getElementById('reviewSourceBadge').textContent = `${item.sourceType || 'STUDIO'} • ${item.visualStyleLabel || ''} • Audiens: ${item.audienceLabel || item.audience || 'Anak TK/SD'}`;
+      document.getElementById('reviewVideoTitle').textContent = item.topic || 'Video Hasil Render';
+      document.getElementById('reviewEngineSummary').textContent = item.engineSummary || '';
+      const dnaBadge = document.getElementById('reviewVisionDnaBadge');
+      if (dnaBadge) {
+        if (item.visionDnaLock) {
+          dnaBadge.textContent = 'Vision DNA Lock (Scene #1): ' + item.visionDnaLock;
+          dnaBadge.classList.remove('hidden');
+        } else {
+          dnaBadge.classList.add('hidden');
+        }
+      }
+      const mNotice = document.getElementById('reviewMotionNotice');
+      if (mNotice) {
+        const scArr = item.scenesMeta || [];
+        const hasAnyI2v = scArr.some((s) => s.isTrueMotion);
+        if (scArr.length > 0 && !hasAnyI2v) {
+          mNotice.innerHTML = '<b>Alur Gerak Realistis 100% (Rp 0 — Jatah 3 Video/Hari Gemini Pro):</b> 1) Klik <b>Unduh PNG</b> &rarr; 2) Klik <b>Prompt Veo</b> &rarr; 3) Buat klip di Gemini Pro (Photo-to-Video) &rarr; 4) Klik <b>+Veo MP4</b> (centang Simpan Audio &amp; Lip-Sync Veo aktif).';
+          mNotice.classList.remove('hidden');
+        } else {
+          mNotice.classList.add('hidden');
+        }
+      }
+      document.getElementById('reviewCaptionInput').value = item.package?.fbCaption || item.package?.tiktokCaption || '';
+      if (document.getElementById('reviewFirstCommentInput')) document.getElementById('reviewFirstCommentInput').value = item.package?.fbFirstComment || '';
+      if (document.getElementById('reviewTiktokCaptionInput')) document.getElementById('reviewTiktokCaptionInput').value = item.package?.tiktokCaption || item.package?.fbCaption || '';
+      if (document.getElementById('reviewIgCaptionInput')) document.getElementById('reviewIgCaptionInput').value = item.package?.igCaption || item.package?.fbCaption || '';
+      document.getElementById('reviewPublishLog').textContent = (item.publishLog || []).join(' | ');
+
+      const stPill = document.getElementById('reviewStatusPill');
+      if (item.status === 'APPROVED_PUBLISHED') {
+        stPill.textContent = 'LOLOS QC & TAYANG';
+        stPill.className = 'px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-bold text-[10px]';
+      } else {
+        stPill.textContent = 'SIAP REVIEW';
+        stPill.className = 'px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-600 font-bold text-[10px]';
+      }
+
+      const epBox = document.getElementById('reviewEpisodeSwitcher');
+      epBox.innerHTML = producedList.length > 1
+        ? producedList.map((p, i) => `<button type="button" onclick="openCinemaReviewDeck(producedList[${i}], true)" class="px-2 py-0.5 rounded text-[10px] font-bold ${(p.subJobId || p.qcId) === qcId ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300'}">Ep ${i + 1}</button>`).join('')
+        : '';
+
+      const timeline = document.getElementById('reviewScenesTimeline');
+      const scenes = item.scenesMeta || [];
+      if (scenes.length === 0) {
+        timeline.innerHTML = '<div class="text-slate-400 italic">Mode video tunggal / hasil Edit HP.</div>';
+      } else {
+        const midIdx = Math.floor(scenes.length / 2);
+        timeline.innerHTML = scenes.map((s, idx) => {
+          const isVeoPriority = (scenes.length <= 3 || idx === 0 || idx === midIdx || idx === scenes.length - 1);
+          const safeQcId = escapeHtml(qcId);
+          const hasThumb = Boolean(s.imageUrl && s.imageUrl !== 'null');
+          return `
+          <div class="flex items-start gap-2.5 bg-slate-950 border ${isVeoPriority ? 'border-amber-600/40' : 'border-slate-800'} rounded-xl p-2">
+            ${hasThumb
+              ? `<img src="${escapeHtml(s.imageUrl)}?t=${Date.now()}" onerror="this.style.display='none'" class="w-12 h-20 object-cover rounded-lg border border-slate-700 flex-shrink-0" />`
+              : `<div class="w-12 h-16 rounded-lg border border-slate-700 bg-slate-900 flex flex-col items-center justify-center flex-shrink-0 text-[10px] font-extrabold text-cyan-300">#${Number(s.sceneNumber)}</div>`}
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-extrabold text-amber-300 text-[10px]">#${Number(s.sceneNumber)} ${escapeHtml(s.sectionLabel)} ${isVeoPriority && hasThumb ? '<span class="ml-1 px-1 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-600/60 text-[8px]">⭐ Prioritas Veo</span>' : ''}</span>
+                <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 truncate max-w-[140px]">${escapeHtml(s.imageEngine || '')}</span>
+              </div>
+              <div class="text-slate-200 text-[11px] leading-snug">${escapeHtml(s.spokenLine || '')}</div>
+              <div class="flex flex-wrap items-center justify-between gap-1 pt-0.5">
+                <span class="text-[9px] text-slate-400">SFX: ${escapeHtml(s.sfxCue || 'none')} • ${escapeHtml(s.slotDurSec || 4)}s</span>
+                ${hasThumb ? `
+                <div class="flex flex-wrap items-center gap-1">
+                  <span class="text-[9px] px-1.5 py-0.5 rounded font-bold ${s.isTrueMotion ? 'bg-emerald-950 text-emerald-300 border border-emerald-700' : (s.isThreeBeat ? 'bg-violet-950 text-violet-300 border border-violet-600' : (s.isTwoBeat ? 'bg-indigo-950 text-indigo-300 border border-indigo-700' : 'bg-amber-950 text-amber-300 border border-amber-700'))}" title="${escapeHtml(s.motionNote || '')}">${s.hasVeoNativeAudio ? 'VEO LIP-SYNC' : (s.isTrueMotion ? 'HERO I2V 24FPS' : (s.isThreeBeat ? '3-BEAT MICRO-CUT' : (s.isTwoBeat ? '2-BEAT ACTING' : 'CAMERA MOTION')))}</span>
+                  <button type="button" onclick="animateSceneOnly('${safeQcId}', ${Number(s.sceneNumber)}, this)" class="px-1.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-bold text-[9px]" title="Hidupkan gambar adegan ini via I2V Gratis">I2V</button>
+                  <a href="${escapeHtml(s.imageUrl)}" download="adegan_${Number(s.sceneNumber)}.png" class="px-1.5 py-0.5 rounded bg-indigo-900 hover:bg-indigo-800 text-indigo-200 border border-indigo-600/60 font-bold text-[9px]" title="Unduh gambar keyframe ini untuk diupload ke Photo-to-Video Gemini Pro Veo">Unduh PNG</a>
+                  <button type="button" onclick="copyVeoPromptForScene('${safeQcId}', ${Number(s.sceneNumber)})" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-700/50 font-bold text-[9px]" title="Salin prompt khusus Photo-to-Video Veo di Gemini Pro (Rp 0)">Prompt Veo</button>
+                  <label class="cursor-pointer px-1.5 py-0.5 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[9px]" title="Opsional: Upload klip MP4 dari jatah 3 video/hari Gemini Pro">
+                    +Veo MP4
+                    <input type="file" accept="video/mp4,video/*" class="hidden" onchange="uploadVeoClipForScene('${safeQcId}', ${Number(s.sceneNumber)}, this)" />
+                  </label>
+                  <button type="button" onclick="openRerollModal('${safeQcId}', ${Number(s.sceneNumber)})" class="px-1.5 py-0.5 rounded bg-pink-600 hover:bg-pink-500 text-white font-bold text-[9px]">Reroll</button>
+                </div>` : `<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-bold">${escapeHtml(item.subjectMode === 'object_mechanism' ? 'ANIMASI OBJEK LIVE' : 'ANIMASI KARAKTER LIVE')}</span>`}
+              </div>
+            </div>
+          </div>
+        `;
+        }).join('');
+      }
+
+      if (switchStage) setLeftView('review');
+    }
+
+    let isApprovingReview = false;
+    async function approveFromReviewDeck(publishToSocials) {
+      if (!activeReviewItem || isApprovingReview) return;
+      isApprovingReview = true;
+      const qcId = activeReviewItem.qcId || activeReviewItem.subJobId;
+      const platforms = [];
+      if (publishToSocials) {
+        if (document.getElementById('revTargetFb')?.checked) platforms.push('fb');
+        if (document.getElementById('revTargetTt')?.checked) platforms.push('tiktok');
+        if (document.getElementById('revTargetIg')?.checked) platforms.push('ig');
+      }
+      const editedFbCaption = document.getElementById('reviewCaptionInput')?.value;
+      const editedFirstComment = document.getElementById('reviewFirstCommentInput')?.value;
+      const editedTiktokCaption = document.getElementById('reviewTiktokCaptionInput')?.value;
+      const editedIgCaption = document.getElementById('reviewIgCaptionInput')?.value;
+      const logEl = document.getElementById('reviewPublishLog');
+      if (logEl) logEl.textContent = 'Memproses persetujuan QC...';
+      try {
+        const res = await fetch('/api/qc/approve', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ qcId, platforms, editedFbCaption, editedFirstComment, editedTiktokCaption, editedIgCaption })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Gagal memproses QC');
+        if (logEl) logEl.textContent = (data.logs || []).join(' | ');
+        if (data.item) openCinemaReviewDeck(data.item, false);
+        refreshStatus();
+      } catch (e) {
+        if (logEl) logEl.textContent = 'Gagal: ' + e.message;
+        alert('Kendala Approve QC: ' + e.message);
+      } finally {
+        isApprovingReview = false;
+      }
+    }
+
+    function toggleRemixFields() {
+      const m = document.getElementById('contentModeSelect').value;
+      document.getElementById('remixFieldsBox').classList.toggle('hidden', m !== 'remix_link');
+    }
+
+    function switchTab(tab) {
+      ['studio', 'edit', 'assets', 'autopilot', 'qc'].forEach((t) => {
+        document.getElementById(`panel${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab${t.charAt(0).toUpperCase() + t.slice(1)}Btn`);
+        if (t === 'qc') {
+          btn.className = t === tab ? 'py-3 text-rose-400 border-b-2 border-rose-400' : 'py-3 text-rose-400/80 hover:text-rose-300';
+        } else {
+          btn.className = t === tab ? 'py-3 text-emerald-400 border-b-2 border-emerald-400' : 'py-3 text-slate-400 hover:text-white';
+        }
+      });
+      if (tab === 'qc' || tab === 'assets') refreshStatus();
+    }
+
+    // ============================================================================
+    // TRUE 3D LIVING AGENCY OFFICE ENGINE (THREE.JS WEBGL — 6 ROOMS + WALKING STAFF)
+    // ============================================================================
+    function initLiving3DOffice() {
+      const container = document.getElementById('office3dContainer');
+      const canvas = document.getElementById('office3dCanvas');
+      const hudLayer = document.getElementById('office3dHudLayer');
+      const fallbackEl = document.getElementById('office3dFallback');
+      if (!container || !canvas || typeof THREE === 'undefined') {
+        if (fallbackEl) fallbackEl.classList.remove('hidden');
+        return null;
+      }
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      } catch (e) {
+        if (fallbackEl) fallbackEl.classList.remove('hidden');
+        return null;
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(36, 1.4, 0.1, 140);
+
+      const camState = {
+        theta: 0.72,
+        phi: 0.88,
+        radius: 22.5,
+        target: new THREE.Vector3(0, 0.6, 0),
+        goalTheta: 0.72,
+        goalPhi: 0.88,
+        goalRadius: 22.5,
+        goalTarget: new THREE.Vector3(0, 0.6, 0),
+        autoOrbit: false,
+        dragging: false,
+        lastX: 0,
+        lastY: 0,
+        dragDist: 0
+      };
+
+      scene.add(new THREE.AmbientLight(0xe0f2fe, 0.95));
+      const sun = new THREE.DirectionalLight(0xfff7ed, 1.25);
+      sun.position.set(14, 24, 16);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      sun.shadow.camera.left = -16;
+      sun.shadow.camera.right = 16;
+      sun.shadow.camera.top = 16;
+      sun.shadow.camera.bottom = -16;
+      scene.add(sun);
+
+      const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.35);
+      fillLight.position.set(-14, 12, -12);
+      scene.add(fillLight);
+
+      const floorMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(20.4, 0.45, 13.6),
+        new THREE.MeshStandardMaterial({ color: 0x162033, roughness: 0.85, metalness: 0.08 })
+      );
+      floorMesh.position.set(0, -0.225, 0);
+      floorMesh.receiveShadow = true;
+      scene.add(floorMesh);
+
+      const gridHelper = new THREE.GridHelper(20, 20, 0x334155, 0x1e293b);
+      gridHelper.position.y = 0.01;
+      scene.add(gridHelper);
+
+      const hallMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(19.6, 0.03, 2.3),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.9 })
+      );
+      hallMesh.position.set(0, 0.015, 0);
+      hallMesh.receiveShadow = true;
+      scene.add(hallMesh);
+
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.75 });
+      const glassMat = new THREE.MeshStandardMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.18, roughness: 0.15, metalness: 0.1 });
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.4, metalness: 0.5 });
+
+      const backWall = new THREE.Mesh(new THREE.BoxGeometry(20.4, 2.8, 0.22), wallMat);
+      backWall.position.set(0, 1.4, -6.7);
+      backWall.receiveShadow = true;
+      scene.add(backWall);
+
+      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.8, 13.6), wallMat);
+      leftWall.position.set(-10.1, 1.4, 0);
+      scene.add(leftWall);
+
+      [-3.35, 3.35].forEach((gx) => {
+        const gTop = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.2, 5.2), glassMat);
+        gTop.position.set(gx, 1.1, -3.95);
+        scene.add(gTop);
+        const topRail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.08, 5.2), frameMat);
+        topRail.position.set(gx, 2.22, -3.95);
+        scene.add(topRail);
+
+        const gBot = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.6, 4.9), glassMat);
+        gBot.position.set(gx, 0.8, 3.85);
+        scene.add(gBot);
+      });
+
+      function createArticulatedEmployee({ shirtColor, hairColor, skinColor = 0xfde68a, hasHeadphones = false, isSeated = true }) {
+        const root = new THREE.Group();
+        const skinMat = new THREE.MeshStandardMaterial({ color: skinColor, roughness: 0.65 });
+        const shirtMat = new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.6 });
+        const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8 });
+        const hairMat = new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.7 });
+        const eyeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a });
+
+        const bodyPivot = new THREE.Group();
+        bodyPivot.position.y = isSeated ? 0.58 : 0.82;
+        root.add(bodyPivot);
+
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.66, 0.30), shirtMat);
+        torso.position.y = 0.33;
+        torso.castShadow = true;
+        bodyPivot.add(torso);
+
+        const headGroup = new THREE.Group();
+        headGroup.position.set(0, 0.76, 0);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 14), skinMat);
+        head.castShadow = true;
+        headGroup.add(head);
+        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.252, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
+        hair.position.y = 0.03;
+        headGroup.add(hair);
+        const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 8), eyeMat);
+        eyeL.position.set(-0.08, 0.02, 0.22);
+        const eyeR = eyeL.clone();
+        eyeR.position.x = 0.08;
+        headGroup.add(eyeL, eyeR);
+
+        if (hasHeadphones) {
+          const hpMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.35 });
+          const band = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.028, 8, 18, Math.PI), hpMat);
+          band.position.y = 0.02;
+          headGroup.add(band);
+          const cupL = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.05, 12), hpMat);
+          cupL.rotation.z = Math.PI / 2;
+          cupL.position.set(-0.25, 0.0, 0);
+          const cupR = cupL.clone();
+          cupR.position.x = 0.25;
+          headGroup.add(cupL, cupR);
+        }
+        bodyPivot.add(headGroup);
+
+        const armL = new THREE.Group();
+        armL.position.set(-0.33, 0.56, 0);
+        const armLMesh = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.46, 0.14), shirtMat);
+        armLMesh.position.y = -0.18;
+        const handL = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 10), skinMat);
+        handL.position.y = -0.42;
+        armL.add(armLMesh, handL);
+        bodyPivot.add(armL);
+
+        const armR = new THREE.Group();
+        armR.position.set(0.33, 0.56, 0);
+        const armRMesh = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.46, 0.14), shirtMat);
+        armRMesh.position.y = -0.18;
+        const handR = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 10), skinMat);
+        handR.position.y = -0.42;
+        armR.add(armRMesh, handR);
+        bodyPivot.add(armR);
+
+        const legL = new THREE.Group();
+        legL.position.set(-0.14, isSeated ? 0.55 : 0.78, 0);
+        const legLMesh = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.52, 0.16), pantsMat);
+        legLMesh.position.y = -0.24;
+        legL.add(legLMesh);
+        root.add(legL);
+
+        const legR = new THREE.Group();
+        legR.position.set(0.14, isSeated ? 0.55 : 0.78, 0);
+        const legRMesh = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.52, 0.16), pantsMat);
+        legRMesh.position.y = -0.24;
+        legR.add(legRMesh);
+        root.add(legR);
+
+        if (isSeated) {
+          legL.rotation.x = -Math.PI / 2.2;
+          legR.rotation.x = -Math.PI / 2.2;
+          armL.rotation.x = -0.95;
+          armR.rotation.x = -0.95;
+        }
+
+        return { root, bodyPivot, headGroup, armL, armR, legL, legR, isSeated };
+      }
+
+      function addPlant(x, z) {
+        const g = new THREE.Group();
+        const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.2, 0.42, 10), new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.8 }));
+        pot.position.y = 0.21;
+        g.add(pot);
+        const leafMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.6 });
+        for (let k = 0; k < 5; k++) {
+          const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.65, 6), leafMat);
+          leaf.position.set(Math.cos(k * 1.25) * 0.14, 0.68, Math.sin(k * 1.25) * 0.14);
+          leaf.rotation.z = Math.cos(k * 1.25) * 0.45;
+          leaf.rotation.x = Math.sin(k * 1.25) * 0.45;
+          g.add(leaf);
+        }
+        g.position.set(x, 0, z);
+        scene.add(g);
+      }
+
+      addPlant(-9.3, -0.7);
+      addPlant(9.3, -0.7);
+      addPlant(-9.3, 5.8);
+      addPlant(9.3, 5.8);
+
+      const pantryGroup = new THREE.Group();
+      const counter = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.95, 1.8), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 }));
+      counter.position.y = 0.475;
+      pantryGroup.add(counter);
+      const espresso = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.48, 0.45), new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.4, roughness: 0.3 }));
+      espresso.position.set(0, 1.18, -0.3);
+      pantryGroup.add(espresso);
+      const steamPuffs = [];
+      for (let s = 0; s < 3; s++) {
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfef3c7, transparent: true, opacity: 0.45 }));
+        puff.position.set(0.12, 1.4 + s * 0.25, 0.25);
+        pantryGroup.add(puff);
+        steamPuffs.push(puff);
+      }
+      pantryGroup.position.set(9.1, 0, 0);
+      scene.add(pantryGroup);
+
+      const roomSpecs = [
+        { id: 'riset', name: '1. DAFA • Riset & Naskah', x: -6.65, z: -3.95, color: 0x38bdf8, shirt: 0x0284c7, hair: 0x1e293b, clickAction: () => setLeftView('blueprint') },
+        { id: 'gaya', name: '2. GAYA • Studio Animasi 9:16', x: 0, z: -3.95, color: 0xf472b6, shirt: 0xdb2777, hair: 0x6d28d9, clickAction: () => setLeftView('blueprint') },
+        { id: 'karya', name: '3. KARYA • Studio Audio & SFX', x: 6.65, z: -3.95, color: 0x34d399, shirt: 0x059669, hair: 0x0f172a, hasHeadphones: true, clickAction: () => switchTab('assets') },
+        { id: 'produser', name: '4. PRODUSER • Ruang Rapat', x: -6.65, z: 3.85, color: 0xfb923c, shirt: 0xea580c, hair: 0x451a03, clickAction: () => switchTab('autopilot') },
+        { id: 'lobi', name: '5. IRVAN • Render Farm', x: 0, z: 3.85, color: 0xfacc15, shirt: 0xd97706, hair: 0x1e293b, clickAction: () => setLeftView('review') },
+        { id: 'qc', name: '6. ISTRI • Direksi & Meja QC', x: 6.65, z: 3.85, color: 0xfb7185, shirt: 0xe11d48, hair: 0x4c0519, clickAction: () => setLeftView('review') }
+      ];
+
+      const roomsMap = {};
+      const clickableZones = [];
+      const eqBars3D = [];
+      const serverLeds = [];
+      const deskMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.55 });
+      const legMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7 });
+
+      roomSpecs.forEach((spec) => {
+        const group = new THREE.Group();
+        group.position.set(spec.x, 0, spec.z);
+
+        const rugMat = new THREE.MeshStandardMaterial({ color: spec.color, transparent: true, opacity: 0.14, roughness: 0.9 });
+        const rug = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.04, 4.3), rugMat);
+        rug.position.y = 0.02;
+        rug.receiveShadow = true;
+        rug.userData = { roomId: spec.id };
+        group.add(rug);
+        clickableZones.push(rug);
+
+        const roomLight = new THREE.PointLight(spec.color, 0.35, 7.5);
+        roomLight.position.set(0, 2.7, 0);
+        group.add(roomLight);
+
+        const desk = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.12, 1.15), deskMat);
+        desk.position.set(0, 0.85, -0.55);
+        desk.castShadow = true;
+        desk.receiveShadow = true;
+        group.add(desk);
+
+        [[-1.15, -0.95], [1.15, -0.95], [-1.15, -0.15], [1.15, -0.15]].forEach(([lx, lz]) => {
+          const l = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.84, 0.1), legMat);
+          l.position.set(lx, 0.42, lz);
+          group.add(l);
+        });
+
+        const screenMat = new THREE.MeshStandardMaterial({ color: spec.color, emissive: spec.color, emissiveIntensity: 0.65, roughness: 0.2 });
+        if (spec.id === 'gaya' || spec.id === 'qc') {
+          const frame = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.12, 0.08), legMat);
+          frame.position.set(-0.55, 1.48, -0.78);
+          const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 1.0), screenMat);
+          scr.position.set(-0.55, 1.48, -0.735);
+          group.add(frame, scr);
+          const wideF = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.68, 0.08), legMat);
+          wideF.position.set(0.55, 1.30, -0.78);
+          const wideS = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.58), screenMat);
+          wideS.position.set(0.55, 1.30, -0.735);
+          group.add(wideF, wideS);
+        } else {
+          const m1 = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.68, 0.08), legMat);
+          m1.position.set(-0.55, 1.30, -0.78);
+          const s1 = new THREE.Mesh(new THREE.PlaneGeometry(1.04, 0.58), screenMat);
+          s1.position.set(-0.55, 1.30, -0.735);
+          const m2 = m1.clone();
+          m2.position.x = 0.65;
+          m2.rotation.y = -0.18;
+          const s2 = new THREE.Mesh(new THREE.PlaneGeometry(1.04, 0.58), screenMat);
+          s2.position.set(0.64, 1.30, -0.735);
+          s2.rotation.y = -0.18;
+          group.add(m1, s1, m2, s2);
+        }
+
+        if (spec.id === 'karya') {
+          for (let b = 0; b < 5; b++) {
+            const bar = new THREE.Mesh(
+              new THREE.BoxGeometry(0.11, 0.55, 0.11),
+              new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 0.7 })
+            );
+            bar.position.set(-1.65 + b * 0.16, 1.18, -0.55);
+            group.add(bar);
+            eqBars3D.push({ mesh: bar, phase: b * 0.9 });
+          }
+        } else if (spec.id === 'lobi') {
+          const rack = new THREE.Mesh(new THREE.BoxGeometry(0.85, 2.0, 0.85), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.5 }));
+          rack.position.set(-2.0, 1.0, -0.8);
+          rack.castShadow = true;
+          group.add(rack);
+          [0x34d399, 0x38bdf8, 0xfacc15, 0xf472b6].forEach((col, li) => {
+            const led = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.08, 0.05), new THREE.MeshBasicMaterial({ color: col }));
+            led.position.set(-2.0, 1.65 - li * 0.32, -0.36);
+            group.add(led);
+            serverLeds.push({ mesh: led, phase: li * 1.4 });
+          });
+        } else if (spec.id === 'produser') {
+          const board = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.15, 0.08), new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0x334155, emissiveIntensity: 0.25 }));
+          board.position.set(0, 1.7, -1.9);
+          group.add(board);
+        }
+
+        const chair = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.12, 0.62), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+        chair.position.set(0, 0.52, 0.52);
+        const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.75, 0.1), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+        backrest.position.set(0, 0.92, 0.82);
+        group.add(chair, backrest);
+
+        const employee = createArticulatedEmployee({
+          shirtColor: spec.shirt,
+          hairColor: spec.hair,
+          hasHeadphones: Boolean(spec.hasHeadphones),
+          isSeated: true
+        });
+        employee.root.position.set(0, 0, 0.46);
+        employee.root.rotation.y = Math.PI;
+        group.add(employee.root);
+
+        scene.add(group);
+
+        const tagEl = document.createElement('div');
+        tagEl.className = 'absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-md bg-slate-950/80 border border-slate-700/80 text-[9px] font-extrabold text-slate-200 whitespace-nowrap shadow';
+        tagEl.textContent = spec.name;
+        hudLayer.appendChild(tagEl);
+
+        roomsMap[spec.id] = {
+          spec,
+          group,
+          rugMat,
+          roomLight,
+          screenMat,
+          employee,
+          tagEl,
+          working: false,
+          worldPos: new THREE.Vector3(spec.x, 0, spec.z),
+          labelAnchor: new THREE.Vector3(spec.x, 2.45, spec.z - 0.5),
+          bubbleAnchor: new THREE.Vector3(spec.x, 2.65, spec.z + 0.35),
+          hallwayStop: new THREE.Vector3(spec.x, 0, spec.z < 0 ? -0.45 : 0.45)
+        };
+      });
+
+      const courier = createArticulatedEmployee({ shirtColor: 0xfacc15, hairColor: 0x0f172a, isSeated: false });
+      const folder = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.28, 0.08), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45 }));
+      folder.position.set(0, -0.35, 0.22);
+      courier.armR.add(folder);
+      courier.root.position.set(-6.65, 0, 0);
+      scene.add(courier.root);
+
+      const courierState = {
+        pos: new THREE.Vector3(-6.65, 0, 0),
+        target: new THREE.Vector3(-6.65, 0, 0),
+        idleTimer: 0,
+        waypoints: [
+          new THREE.Vector3(-6.65, 0, -0.25),
+          new THREE.Vector3(0, 0, 0.15),
+          new THREE.Vector3(6.65, 0, -0.25),
+          new THREE.Vector3(7.9, 0, 0.0),
+          new THREE.Vector3(0, 0, 0.35),
+          new THREE.Vector3(-6.65, 0, 0.35)
+        ],
+        wpIdx: 0
+      };
+
+      let activeRoomId = null;
+      let activeBubbleText = '';
+      let isVisible = true;
+      let rafId = null;
+
+      function resizeRenderer() {
+        const w = Math.max(300, container.clientWidth);
+        const h = Math.max(440, container.clientHeight);
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resizeRenderer();
+      window.addEventListener('resize', resizeRenderer);
+
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+
+      canvas.addEventListener('pointerdown', (e) => {
+        camState.dragging = true;
+        camState.lastX = e.clientX;
+        camState.lastY = e.clientY;
+        camState.dragDist = 0;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!camState.dragging) return;
+        const dx = e.clientX - camState.lastX;
+        const dy = e.clientY - camState.lastY;
+        camState.lastX = e.clientX;
+        camState.lastY = e.clientY;
+        camState.dragDist += Math.hypot(dx, dy);
+        camState.goalTheta -= dx * 0.007;
+        camState.goalPhi = Math.max(0.45, Math.min(1.28, camState.goalPhi - dy * 0.006));
+      });
+      window.addEventListener('pointerup', (e) => {
+        if (!camState.dragging) return;
+        camState.dragging = false;
+        if (camState.dragDist < 6) {
+          const rect = canvas.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(clickableZones);
+          if (hits.length > 0) {
+            const rid = hits[0].object.userData.roomId;
+            if (roomsMap[rid]) roomsMap[rid].spec.clickAction();
+          }
+        }
+      });
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        camState.goalRadius = Math.max(12, Math.min(31, camState.goalRadius + e.deltaY * 0.012));
+      }, { passive: false });
+
+      function projectToScreen(vec3) {
+        const v = vec3.clone().project(camera);
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h, visible: v.z < 1 };
+      }
+
+      const clock = new THREE.Clock();
+
+      function animate() {
+        if (!isVisible || document.hidden) {
+          rafId = null;
+          return;
+        }
+        rafId = requestAnimationFrame(animate);
+        const dt = Math.min(0.05, clock.getDelta());
+        const t = clock.elapsedTime;
+
+        if (camState.autoOrbit && !camState.dragging) {
+          camState.goalTheta += dt * 0.22;
+        }
+        camState.theta += (camState.goalTheta - camState.theta) * 0.08;
+        camState.phi += (camState.goalPhi - camState.phi) * 0.08;
+        camState.radius += (camState.goalRadius - camState.radius) * 0.08;
+        camState.target.lerp(camState.goalTarget, 0.08);
+
+        camera.position.set(
+          camState.target.x + camState.radius * Math.sin(camState.phi) * Math.sin(camState.theta),
+          camState.target.y + camState.radius * Math.cos(camState.phi),
+          camState.target.z + camState.radius * Math.sin(camState.phi) * Math.cos(camState.theta)
+        );
+        camera.lookAt(camState.target);
+
+        Object.values(roomsMap).forEach((rm, idx) => {
+          const speed = rm.working ? 11.5 : 3.4;
+          const phase = t * speed + idx * 1.3;
+          const emp = rm.employee;
+          emp.bodyPivot.position.y = 0.58 + Math.sin(t * (rm.working ? 5.5 : 2.1) + idx) * (rm.working ? 0.045 : 0.018);
+          emp.headGroup.rotation.y = Math.sin(t * (rm.working ? 3.2 : 1.1) + idx) * (rm.working ? 0.34 : 0.22);
+          emp.headGroup.rotation.x = Math.sin(t * 2.2 + idx) * 0.08;
+          emp.armL.rotation.x = -0.95 + Math.sin(phase) * (rm.working ? 0.28 : 0.09);
+          emp.armR.rotation.x = -0.95 + Math.cos(phase) * (rm.working ? 0.28 : 0.09);
+
+          rm.roomLight.intensity = rm.working ? (1.45 + Math.sin(t * 6) * 0.25) : 0.32;
+          rm.rugMat.opacity = rm.working ? (0.34 + Math.sin(t * 5) * 0.08) : 0.13;
+          rm.screenMat.emissiveIntensity = rm.working ? (1.1 + Math.sin(t * 8) * 0.25) : 0.55;
+
+          const p = projectToScreen(rm.labelAnchor);
+          rm.tagEl.style.left = `${p.x}px`;
+          rm.tagEl.style.top = `${p.y}px`;
+          rm.tagEl.style.opacity = p.visible ? '1' : '0';
+          rm.tagEl.style.borderColor = rm.working ? '#34d399' : 'rgba(51,65,85,0.8)';
+        });
+
+        const audioHot = roomsMap.karya?.working;
+        eqBars3D.forEach((b) => {
+          const scaleY = audioHot ? (0.45 + Math.abs(Math.sin(t * 10 + b.phase)) * 1.35) : (0.35 + Math.abs(Math.sin(t * 2.5 + b.phase)) * 0.45);
+          b.mesh.scale.y = scaleY;
+        });
+        serverLeds.forEach((l) => {
+          const on = Math.sin(t * (roomsMap.lobi?.working ? 12 : 3.5) + l.phase) > 0;
+          l.mesh.visible = on;
+        });
+        steamPuffs.forEach((sf, si) => {
+          const prog = (t * 0.45 + si * 0.33) % 1;
+          sf.position.y = 1.38 + prog * 0.72;
+          sf.scale.setScalar(0.7 + prog * 0.7);
+          sf.material.opacity = (1 - prog) * 0.45;
+        });
+
+        if (!activeRoomId) {
+          courierState.idleTimer += dt;
+          if (courierState.idleTimer > 4.2) {
+            courierState.idleTimer = 0;
+            courierState.wpIdx = (courierState.wpIdx + 1) % courierState.waypoints.length;
+            courierState.target.copy(courierState.waypoints[courierState.wpIdx]);
+          }
+        }
+        const toTarget = new THREE.Vector3().subVectors(courierState.target, courierState.pos);
+        const dist = toTarget.length();
+        if (dist > 0.08) {
+          const step = Math.min(dist, dt * (activeRoomId ? 4.6 : 1.9));
+          toTarget.normalize();
+          courierState.pos.addScaledVector(toTarget, step);
+          courier.root.position.copy(courierState.pos);
+          courier.root.rotation.y = Math.atan2(toTarget.x, toTarget.z);
+          const walkSwing = Math.sin(t * (activeRoomId ? 13 : 7)) * 0.65;
+          courier.legL.rotation.x = walkSwing;
+          courier.legR.rotation.x = -walkSwing;
+          courier.armL.rotation.x = -walkSwing * 0.75;
+          courier.armR.rotation.x = -0.85 + Math.sin(t * 8) * 0.1;
+          courier.bodyPivot.position.y = 0.82 + Math.abs(Math.sin(t * 10)) * 0.05;
+        } else {
+          courier.legL.rotation.x *= 0.85;
+          courier.legR.rotation.x *= 0.85;
+          courier.armL.rotation.x *= 0.85;
+          courier.bodyPivot.position.y = 0.82 + Math.sin(t * 2.5) * 0.02;
+        }
+
+        const bubbleEl = document.getElementById('office3dActiveBubble');
+        if (bubbleEl && activeRoomId && roomsMap[activeRoomId] && activeBubbleText) {
+          const bp = projectToScreen(roomsMap[activeRoomId].bubbleAnchor);
+          bubbleEl.textContent = activeBubbleText;
+          bubbleEl.style.left = `${bp.x}px`;
+          bubbleEl.style.top = `${bp.y}px`;
+          bubbleEl.classList.toggle('hidden', !bp.visible);
+        } else if (bubbleEl) {
+          bubbleEl.classList.add('hidden');
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && isVisible && !rafId) animate();
+      });
+
+      animate();
+
+      return {
+        setVisible(vis) {
+          isVisible = vis;
+          if (vis) {
+            resizeRenderer();
+            if (!rafId) animate();
+          }
+        },
+        resetWork() {
+          activeRoomId = null;
+          activeBubbleText = '';
+          Object.values(roomsMap).forEach((rm) => { rm.working = false; });
+          const b = document.getElementById('office3dActiveBubble');
+          if (b) b.classList.add('hidden');
+        },
+        highlight(agentId, text) {
+          this.resetWork();
+          const rid = agentId === 'naskah' ? 'produser' : (roomsMap[agentId] ? agentId : 'lobi');
+          activeRoomId = rid;
+          activeBubbleText = text || '';
+          if (roomsMap[rid]) {
+            roomsMap[rid].working = true;
+            courierState.target.copy(roomsMap[rid].hallwayStop);
+          }
+          const pill = document.getElementById('office3dCourierPill');
+          if (pill) pill.textContent = `Kurir 3D -> ${roomsMap[rid]?.spec?.name || rid}: ${String(text || '').slice(0, 34)}`;
+        },
+        focusRoom(rid, openAction = false) {
+          const rm = roomsMap[rid];
+          if (!rm) return;
+          camState.goalTarget.set(rm.spec.x * 0.6, 0.7, rm.spec.z * 0.6);
+          camState.goalRadius = 15.5;
+          courierState.target.copy(rm.hallwayStop);
+          if (openAction) setTimeout(() => rm.spec.clickAction(), 280);
+        },
+        setCameraMode(mode) {
+          if (mode === 'iso') {
+            camState.goalTheta = 0.72;
+            camState.goalPhi = 0.88;
+            camState.goalRadius = 22.5;
+            camState.goalTarget.set(0, 0.6, 0);
+          } else if (mode === 'focus') {
+            const rid = activeRoomId || 'gaya';
+            this.focusRoom(rid, false);
+          }
+        },
+        toggleOrbit() {
+          camState.autoOrbit = !camState.autoOrbit;
+          const btn = document.getElementById('btnOfficeOrbit');
+          if (btn) btn.textContent = camState.autoOrbit ? 'Putar: On' : 'Putar: Off';
+        }
+      };
+    }
+
+    window.office3dCtrl = initLiving3DOffice();
+    function office3dSetCamera(m) { if (window.office3dCtrl) window.office3dCtrl.setCameraMode(m); }
+    function office3dToggleOrbit() { if (window.office3dCtrl) window.office3dCtrl.toggleOrbit(); }
+    function office3dFocusRoom(rid, openAct) { if (window.office3dCtrl) window.office3dCtrl.focusRoom(rid, openAct); }
+
+    function resetAgents() {
+      if (window.office3dCtrl) window.office3dCtrl.resetWork();
+      ['riset', 'gaya', 'karya', 'produser', 'lobi', 'qc'].forEach((id) => {
+        const el = document.getElementById(`fbRoom-${id}`);
+        if (el) el.classList.remove('ring-2', 'ring-emerald-400', 'bg-slate-800');
+      });
+    }
+
+    function highlightAgent(agentId, text) {
+      if (window.office3dCtrl) {
+        window.office3dCtrl.highlight(agentId, text);
+      } else {
+        resetAgents();
+        const rid = agentId === 'naskah' ? 'produser' : agentId;
+        const el = document.getElementById(`fbRoom-${rid}`);
+        const tx = document.getElementById(`fbTxt-${rid}`);
+        if (el) el.classList.add('ring-2', 'ring-emerald-400', 'bg-slate-800');
+        if (tx && text) tx.textContent = text;
+      }
+    }
+
+    function resetGenerationState() {
+      currentBlueprint = null;
+      producedList = [];
+      activeReviewItem = null;
+      const vp = document.getElementById('videoPlayer');
+      if (vp) { vp.pause(); vp.removeAttribute('src'); vp.load(); vp.classList.add('hidden'); }
+      document.getElementById('videoPlaceholder')?.classList.remove('hidden');
+      document.getElementById('downloadLink')?.classList.add('hidden');
+      const rvp = document.getElementById('cinemaReviewPlayer');
+      if (rvp) { rvp.pause(); rvp.removeAttribute('src'); rvp.load(); }
+      document.getElementById('bpReadyDot')?.classList.add('hidden');
+      document.getElementById('bpEditorContainer')?.classList.add('hidden');
+      document.getElementById('bpEmptyState')?.classList.remove('hidden');
+      const btnRender = document.getElementById('btnRenderStage');
+      if (btnRender) btnRender.disabled = true;
+    }
+
+    async function runResearchStage() {
+      const topic = document.getElementById('topicInput').value.trim();
+      const remixUrl = document.getElementById('remixUrlInput').value.trim();
+      const contentMode = document.getElementById('contentModeSelect').value;
+
+      if (!topic && !(contentMode === 'remix_link' && remixUrl)) {
+        return alert('Masukkan Ide Topik Utama terlebih dahulu.');
+      }
+
+      // Reset penuh gambar, subtitle, player & blueprint lama agar hasil baru 100% segar
+      resetGenerationState();
+
+      const btn = document.getElementById('btnResearch');
+      btn.disabled = true;
+      btn.textContent = 'Agen Riset Gemini Sedang Membedah Materi...';
+      document.getElementById('studioStatusText').textContent = 'Agen Riset sedang menyusun Fact Sheet & adegan detail baru...';
+      document.getElementById('progressBar').style.width = '25%';
+      highlightAgent('riset', 'Membedah materi & merancang visual segar...');
+
+      try {
+        const res = await fetch('/api/research-blueprint', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            topic: topic || 'Adaptasi Konten Viral',
+            mustIncludePoints: document.getElementById('mustIncludeInput').value.trim(),
+            audience: document.getElementById('audienceSelect').value,
+            visualStyle: document.getElementById('visualStyleSelect').value,
+            renderEngine: document.getElementById('renderEngineSelect')?.value || 'auto',
+            subjectMode: document.getElementById('subjectModeSelect')?.value || 'auto',
+            contentMode,
+            durationSec: Number(document.getElementById('durationSelect').value),
+            marketLang: document.getElementById('marketLangSelect').value,
+            monetizationGoal: document.getElementById('monetizationGoalSelect').value,
+            affiliateProduct: document.getElementById('affiliateProductInput').value.trim(),
+            remixUrl,
+            remixNotes: document.getElementById('remixNotesInput').value.trim()
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Riset gagal.');
+
+        currentBlueprint = data.blueprint;
+        activeBpEpIdx = 0;
+        renderBlueprintEditor();
+        setLeftView('blueprint');
+        document.getElementById('bpReadyDot').classList.remove('hidden');
+        document.getElementById('btnRenderStage').disabled = false;
+        document.getElementById('progressBar').style.width = '100%';
+        document.getElementById('studioStatusText').textContent = 'Blueprint materi siap! Periksa/edit lalu klik Tahap 2 (Render).';
+      } catch (err) {
+        alert('Kendala Riset: ' + err.message);
+        document.getElementById('studioStatusText').textContent = 'Riset gagal: ' + err.message;
+        document.getElementById('progressBar').style.width = '0%';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '1. Riset Materi & Susun Blueprint (Cek Dulu!)';
+      }
+    }
+
+    function renderBlueprintEditor() {
+      if (!currentBlueprint) return;
+      document.getElementById('bpEmptyState').classList.add('hidden');
+      document.getElementById('bpEditorContainer').classList.remove('hidden');
+
+      const proTag = currentBlueprint.aiModelsUsed?.promptCompiler ? ` • AI: ${currentBlueprint.aiModelsUsed.promptCompiler}` : '';
+      document.getElementById('bpTitleDisplay').textContent = `${currentBlueprint.researchTitle || currentBlueprint.input?.topic} (${currentBlueprint.input?.visualStyleLabel || ''}${proTag})`;
+      document.getElementById('bpCoreConcept').textContent = currentBlueprint.factSheet?.coreConcept || '-';
+      document.getElementById('bpConcreteExample').textContent = currentBlueprint.factSheet?.concreteExample || '-';
+      document.getElementById('bpDetailedSteps').innerHTML = (currentBlueprint.factSheet?.detailedSteps || [])
+        .map((st) => `<li>${escapeHtml(st)}</li>`).join('');
+      document.getElementById('bpCharacterBibleInput').value = currentBlueprint.characterBible || '';
+      if (document.getElementById('bpWorldAnchorInput')) document.getElementById('bpWorldAnchorInput').value = currentBlueprint.worldAnchor || '';
+
+      const eps = currentBlueprint.episodes || [];
+      document.getElementById('bpEpisodeTabs').innerHTML = eps.length > 1
+        ? eps.map((ep, idx) => `
+            <button onclick="selectBlueprintEpisode(${idx})" class="px-3 py-1.5 rounded-xl font-bold ${idx === activeBpEpIdx ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300'}">
+              Episode ${idx + 1}: ${escapeHtml((ep.episodeTitle || '').slice(0, 26))}
+            </button>
+          `).join('')
+        : '';
+
+      const ep = eps[activeBpEpIdx];
+      if (!ep) return;
+      if (document.getElementById('bpClosingQuestionInput')) {
+        document.getElementById('bpClosingQuestionInput').value = ep.closingQuestion || currentBlueprint.factSheet?.practicalTakeaway || '';
+      }
+
+      const isObjectBp = (currentBlueprint.subjectMode === 'object_mechanism') || (currentBlueprint.input?.subjectMode === 'object_mechanism') || (ep.subjectMode === 'object_mechanism');
+      const isActorBp = Boolean(ep.scenes?.[0]?.speaker) ||
+        currentBlueprint.input?.renderEngine === 'remotion' ||
+        currentBlueprint.input?.renderEngine === 'remotion_3d' ||
+        (currentBlueprint.input?.renderEngine !== 'ai_cinema' && currentBlueprint.input?.visualStyle !== 'cinematic_real' && Boolean(currentBlueprint.cast));
+      if (isObjectBp) {
+        const opt = (arr, cur) => arr.map((v) => `<option value="${v}" ${cur === v ? 'selected' : ''}>${v}</option>`).join('');
+        const presets = ['custom_object', 'piston_engine', 'gear_system', 'turbine_rotor', 'fluid_flow', 'solar_energy', 'process_nodes'];
+        const cams = ['two_shot', 'closeup', 'snap_zoom', 'snap_zoom_shake', 'shake', 'slow_push', 'whip'];
+        const sfxs = ['none', 'whoosh', 'pop', 'ding', 'boing', 'vine_boom', 'rimshot'];
+        const curPreset = ep.objectPreset || currentBlueprint.objectPreset || 'process_nodes';
+        const objHeaderHtml = `
+          <div class="bg-slate-900/90 border border-cyan-600/60 rounded-2xl p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold text-cyan-300">⚙️ MODE FOKUS OBJEK / MEKANISME (100% TANPA ORANG)</span>
+              <select onchange="currentBlueprint.objectPreset=this.value;if(currentBlueprint.episodes?.[activeBpEpIdx])currentBlueprint.episodes[activeBpEpIdx].objectPreset=this.value;" class="rounded-lg bg-slate-950 border border-cyan-700 px-2 py-1 text-[10px] text-amber-300 font-bold">
+                ${opt(presets, curPreset)}
+              </select>
+            </div>
+            <div class="text-[10px] text-slate-400">Hanya objek/mekanisme/proses yang bergerak bekerja secara visual sesuai prompt, tanpa karakter manusia atau montir.</div>
+          </div>`;
+        document.getElementById('bpScenesList').innerHTML = objHeaderHtml + (ep.scenes || []).map((sc, sIdx) => {
+          const step = sc.objectStep || {};
+          const smVal = sc.sceneMode || 'object';
+          return `
+          <div class="bg-slate-900 border border-cyan-800/50 rounded-2xl p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-700 font-extrabold text-[10px]">
+                TAHAP #${Number(sc.sceneNumber)} — ${escapeHtml(step.activePart || sc.sectionLabel || 'OBJECT')}
+              </span>
+              <div class="flex flex-wrap gap-1.5 text-[10px]">
+                <select onchange="updateBpScene(${sIdx}, 'sceneMode', this.value)" title="Tampilkan Orang atau Objek Saja di adegan ini" class="rounded bg-slate-950 border border-cyan-600 px-1.5 py-0.5 text-cyan-200 font-bold">
+                  <option value="object" ${smVal === 'object' ? 'selected' : ''}>⚙️ Objek Tanpa Orang</option>
+                  <option value="actor_and_object" ${smVal === 'actor_and_object' ? 'selected' : ''}>🎬 Tokoh + Objek</option>
+                  <option value="actor" ${smVal === 'actor' ? 'selected' : ''}>🧑 Tokoh Saja</option>
+                </select>
+                <select onchange="updateBpScene(${sIdx}, 'camera', this.value)" class="rounded bg-slate-950 border border-slate-700 px-1.5 py-0.5 text-sky-300">${opt(cams, sc.camera)}</select>
+                <select onchange="updateBpScene(${sIdx}, 'sfxCue', this.value)" class="rounded bg-slate-950 border border-amber-700/60 px-1.5 py-0.5 text-amber-300">${opt(sfxs, sc.sfxCue)}</select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] text-emerald-300 font-bold mb-0.5">Narasi Penjelasan:</label>
+              <textarea rows="2" oninput="updateBpScene(${sIdx}, 'spokenLine', this.value)" class="w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white">${escapeHtml(sc.spokenLine || '')}</textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-[10px]">
+              <input type="text" placeholder="Bagian Aktif" value="${escapeHtml(step.activePart || '')}" oninput="if(!currentBlueprint.episodes[activeBpEpIdx].scenes[${sIdx}].objectStep)currentBlueprint.episodes[activeBpEpIdx].scenes[${sIdx}].objectStep={};currentBlueprint.episodes[activeBpEpIdx].scenes[${sIdx}].objectStep.activePart=this.value;" class="rounded-lg bg-slate-950 border border-slate-700 p-1.5 text-cyan-200 font-bold" />
+              <input type="text" placeholder="Label Aliran/Proses" value="${escapeHtml(step.flowLabel || '')}" oninput="if(!currentBlueprint.episodes[activeBpEpIdx].scenes[${sIdx}].objectStep)currentBlueprint.episodes[activeBpEpIdx].scenes[${sIdx}].objectStep={};currentBlueprint.episodes[activeBpEpIdx].scenes[${sIdx}].objectStep.flowLabel=this.value;" class="rounded-lg bg-slate-950 border border-slate-700 p-1.5 text-amber-200 font-bold" />
+            </div>
+          </div>`;
+        }).join('');
+      } else if (isActorBp) {
+        const opt = (arr, cur) => arr.map((v) => `<option value="${v}" ${cur === v ? 'selected' : ''}>${v}</option>`).join('');
+        const moods = ['normal', 'senang', 'kaget_melotot', 'curiga', 'datar', 'marah', 'sedih_nangis', 'ngakak', 'panik', 'bingung'];
+        const poses = ['diam', 'nunjuk', 'angkat_bahu', 'pegang_kepala', 'tangan_pinggang', 'dadah', 'nunjuk_diri', 'angkat_tangan'];
+        const actions = ['idle_alive', 'walk_in', 'run_in', 'jump_excited', 'stumble_back', 'lean_in', 'wiggle_fun', 'pace_panic'];
+        const cams = ['two_shot', 'closeup', 'snap_zoom', 'snap_zoom_shake', 'shake', 'slow_push', 'whip'];
+        const bgs = ['kamar_kos', 'kantor', 'kelas', 'warung', 'taman', 'dapur', 'polos'];
+        const sfxs = ['none', 'vine_boom', 'bonk', 'jangkrik', 'whoosh', 'rimshot', 'tet_tot', 'record_scratch', 'pop', 'ding', 'boing'];
+        const demoTypes = ['none', 'doc_card', 'image_card', 'compare', 'checklist', 'timeline', 'meter', 'custom_svg', 'prop_card', 'fingers', 'count_objects', 'equation'];
+        const bodyTypes = ['slim', 'average', 'chubby', 'tall', 'petite', 'athletic'];
+        const headShapes = ['round', 'oval', 'square', 'heart', 'pear'];
+        const outfitTypes = ['tshirt', 'hoodie', 'collar_shirt', 'overalls', 'dress', 'vest_jacket'];
+        const castList = ep.cast || currentBlueprint.cast || [{ id: 'udin', name: 'UDIN', gender: 'male', bodyType: 'average', headShape: 'round', outfitType: 'tshirt', hairStyle: 'jabrik', accessory: 'none' }, { id: 'sari', name: 'SARI', gender: 'female', bodyType: 'slim', headShape: 'heart', outfitType: 'collar_shirt', hairStyle: 'kuncir', accessory: 'none' }];
+        const castHtml = `
+          <div class="bg-slate-900/90 border border-emerald-700/50 rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold text-emerald-300">🎭 CAST &amp; BENTUK KARAKTER UNIK VIDEO INI</span>
+              <button onclick="rerollKomikCast()" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[10px]">🎲 Acak Ulang Bentuk &amp; Tokoh</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
+              ${castList.map((c, ci) => `
+                <div class="bg-slate-950 border border-slate-700 rounded-xl p-2 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <div class="font-extrabold text-amber-300">${escapeHtml(c.name || c.id)} <span class="text-slate-400 font-normal">(${c.gender === 'female' ? 'Perempuan' : 'Laki-laki'} • ${escapeHtml(c.ageGroup || 'teen')})</span></div>
+                      <div class="text-[10px] text-slate-400">Rambut: <b>${escapeHtml(c.hairStyle || 'jabrik')}</b> • Aksesori: <b>${escapeHtml(c.accessory || 'none')}</b></div>
+                    </div>
+                    <span class="w-5 h-5 rounded-full border-2 border-white shrink-0" style="background:${escapeHtml(c.shirt || '#FFD43B')}"></span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-1 text-[10px]">
+                    <select onchange="updateCastField(${ci}, 'bodyType', this.value)" title="Bentuk Tubuh" class="rounded bg-slate-900 border border-slate-700 p-1 text-cyan-300 font-semibold">${opt(bodyTypes, c.bodyType || 'average')}</select>
+                    <select onchange="updateCastField(${ci}, 'headShape', this.value)" title="Bentuk Kepala" class="rounded bg-slate-900 border border-slate-700 p-1 text-pink-300 font-semibold">${opt(headShapes, c.headShape || 'round')}</select>
+                    <select onchange="updateCastField(${ci}, 'outfitType', this.value)" title="Model Baju" class="rounded bg-slate-900 border border-slate-700 p-1 text-emerald-300 font-semibold">${opt(outfitTypes, c.outfitType || 'tshirt')}</select>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+        document.getElementById('bpScenesList').innerHTML = castHtml + (ep.scenes || []).map((sc, sIdx) => {
+          const curDemoType = sc.visualDemo?.type || 'none';
+          const demoSummary = sc.visualDemo ? JSON.stringify(sc.visualDemo) : '';
+          const smVal = sc.sceneMode || 'actor';
+          return `
+          <div class="bg-slate-900 border border-amber-800/50 rounded-2xl p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700 font-extrabold text-[10px]">
+                BARIS #${Number(sc.sceneNumber)} — ${escapeHtml(sc.sectionLabel || 'DIALOG')}
+              </span>
+              <div class="flex flex-wrap gap-1.5 text-[10px]">
+                <select onchange="updateBpScene(${sIdx}, 'sceneMode', this.value)" title="Tampilkan Orang atau Objek Saja di adegan ini" class="rounded bg-slate-950 border border-cyan-600 px-1.5 py-0.5 text-cyan-200 font-bold">
+                  <option value="actor" ${smVal === 'actor' ? 'selected' : ''}>🧑 Tokoh Saja</option>
+                  <option value="object" ${smVal === 'object' ? 'selected' : ''}>⚙️ Objek Tanpa Orang</option>
+                  <option value="actor_and_object" ${smVal === 'actor_and_object' ? 'selected' : ''}>🎬 Tokoh + Objek</option>
+                </select>
+                <select onchange="updateBpScene(${sIdx}, 'speaker', this.value)" class="rounded bg-slate-950 border border-slate-700 px-1.5 py-0.5 text-yellow-300 font-bold">
+                  <option value="udin" ${sc.speaker === 'udin' ? 'selected' : ''}>${escapeHtml(castList[0]?.name || 'TOKOH 1')}</option>
+                  <option value="sari" ${sc.speaker === 'sari' ? 'selected' : ''}>${escapeHtml(castList[1]?.name || 'TOKOH 2')}</option>
+                </select>
+                <select onchange="updateBpScene(${sIdx}, 'mood', this.value)" class="rounded bg-slate-950 border border-slate-700 px-1.5 py-0.5 text-pink-300">${opt(moods, sc.mood)}</select>
+                <select onchange="updateBpScene(${sIdx}, 'pose', this.value)" class="rounded bg-slate-950 border border-slate-700 px-1.5 py-0.5 text-emerald-300">${opt(poses, sc.pose)}</select>
+                <select onchange="updateBpScene(${sIdx}, 'action', this.value)" title="Gerak Tubuh Luwes" class="rounded bg-slate-950 border border-violet-700/60 px-1.5 py-0.5 text-violet-300">${opt(actions, sc.action || 'idle_alive')}</select>
+                <select onchange="updateBpScene(${sIdx}, 'camera', this.value)" class="rounded bg-slate-950 border border-slate-700 px-1.5 py-0.5 text-sky-300">${opt(cams, sc.camera)}</select>
+                <select onchange="updateBpScene(${sIdx}, 'bg', this.value)" class="rounded bg-slate-950 border border-slate-700 px-1.5 py-0.5 text-slate-300">${opt(bgs, sc.bg)}</select>
+                <select onchange="updateBpScene(${sIdx}, 'sfxCue', this.value)" class="rounded bg-slate-950 border border-amber-700/60 px-1.5 py-0.5 text-amber-300">${opt(sfxs, sc.sfxCue)}</select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] text-emerald-300 font-bold mb-0.5">Dialog Tokoh:</label>
+              <textarea rows="2" oninput="updateBpScene(${sIdx}, 'spokenLine', this.value)" class="w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white">${escapeHtml(sc.spokenLine || '')}</textarea>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[10px] text-cyan-300 font-bold mb-0.5">Peragaan Visual Detail (Jari/Benda/SVG):</label>
+                <select onchange="updateBpVisualDemoType(${sIdx}, this.value)" class="w-full rounded-lg bg-slate-950 border border-cyan-700/60 p-1.5 text-cyan-200 font-bold text-[11px]">${opt(demoTypes, curDemoType)}</select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-rose-300 font-bold mb-0.5">Teks Efek / Jari Tangan (0-5):</label>
+                <div class="flex gap-1.5">
+                  <input type="text" placeholder="LHO?!" value="${escapeHtml(sc.textFx || '')}" oninput="updateBpScene(${sIdx}, 'textFx', this.value)" class="w-2/3 rounded-lg bg-slate-950 border border-slate-700 p-1.5 text-rose-200 font-bold" />
+                  <input type="number" min="0" max="5" title="Jumlah jari diangkat tangan tokoh (0-5)" value="${Number(sc.fingerCount || 0)}" oninput="updateBpScene(${sIdx}, 'fingerCount', Number(this.value))" class="w-1/3 rounded-lg bg-slate-950 border border-slate-700 p-1.5 text-amber-200 font-mono text-center" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] text-sky-300 font-bold mb-0.5">Jeda Hening (ms):</label>
+                <input type="number" min="0" max="1200" step="50" value="${Number(sc.pauseBeforeMs || 0)}" oninput="updateBpScene(${sIdx}, 'pauseBeforeMs', Number(this.value))" class="w-full rounded-lg bg-slate-950 border border-slate-700 p-1.5 text-sky-200 font-mono" />
+              </div>
+            </div>
+            ${curDemoType !== 'none' ? `
+              <div>
+                <label class="block text-[10px] text-violet-300 font-bold mb-0.5">Data Perintilan Visual (JSON — bisa diedit bebas):</label>
+                <input type="text" value="${escapeHtml(demoSummary)}" onchange="updateBpVisualDemoJson(${sIdx}, this.value)" class="w-full rounded-lg bg-slate-950 border border-violet-700/50 p-1.5 text-violet-200 font-mono text-[10px]" />
+              </div>
+            ` : ''}
+          </div>`;
+        }).join('');
+        return;
+      }
+
+      document.getElementById('bpScenesList').innerHTML = (ep.scenes || []).map((sc, sIdx) => `
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-700 font-extrabold text-[10px]">
+                ADEGAN #${Number(sc.sceneNumber)} — ${escapeHtml(sc.sectionLabel)}
+              </span>
+              <select onchange="updateBpScene(${sIdx}, 'sfxCue', this.value)" class="rounded bg-slate-950 border border-amber-700/60 px-1.5 py-0.5 text-[10px] text-amber-300">
+                <option value="boom_impact" ${sc.sfxCue === 'boom_impact' ? 'selected' : ''}>SFX: Boom Hook</option>
+                <option value="whoosh" ${sc.sfxCue === 'whoosh' ? 'selected' : ''}>SFX: Whoosh</option>
+                <option value="pop" ${sc.sfxCue === 'pop' ? 'selected' : ''}>SFX: Pop</option>
+                <option value="sparkle_magic" ${sc.sfxCue === 'sparkle_magic' ? 'selected' : ''}>SFX: Sparkle Magic</option>
+                <option value="ding_chime" ${sc.sfxCue === 'ding_chime' ? 'selected' : ''}>SFX: Ding Closing</option>
+                <option value="none" ${sc.sfxCue === 'none' ? 'selected' : ''}>SFX: Tanpa Efek</option>
+              </select>
+            </div>
+            <select onchange="updateBpScene(${sIdx}, 'cameraMotion', this.value)" class="rounded bg-slate-950 border border-slate-700 px-2 py-0.5 text-[10px] text-sky-300">
+              <option value="zoom_in" ${sc.cameraMotion === 'zoom_in' ? 'selected' : ''}>Kamera: Zoom In</option>
+              <option value="zoom_out" ${sc.cameraMotion === 'zoom_out' ? 'selected' : ''}>Kamera: Zoom Out</option>
+              <option value="pan_right" ${sc.cameraMotion === 'pan_right' ? 'selected' : ''}>Kamera: Pan Kanan</option>
+              <option value="pan_left" ${sc.cameraMotion === 'pan_left' ? 'selected' : ''}>Kamera: Pan Kiri</option>
+            </select>
+          </div>
+          <div class="text-[10px] text-sky-300/90 bg-sky-950/30 border border-sky-800/40 rounded-lg px-2 py-1">
+            <b>Kesinambungan:</b> ${escapeHtml(sc.continuityBridge || '-')}
+          </div>
+          <div>
+            <label class="block text-[10px] text-emerald-300 font-bold mb-0.5">Narasi Diucapkan (Gemini TTS):</label>
+            <textarea rows="2" oninput="updateBpScene(${sIdx}, 'spokenLine', this.value)" class="w-full rounded-lg bg-slate-950 border border-slate-700 p-2 text-white">${escapeHtml(sc.spokenLine || '')}</textarea>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] text-amber-300 font-bold mb-0.5">Teks Kunci di Layar:</label>
+              <input type="text" value="${escapeHtml(sc.onScreenText || '')}" oninput="updateBpScene(${sIdx}, 'onScreenText', this.value)" class="w-full rounded-lg bg-slate-950 border border-slate-700 p-1.5 text-amber-200 font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-pink-300 font-bold mb-0.5">Pro Art Director Flux Prompt (${escapeHtml(sc.shotType || 'cinematic')}):</label>
+              <input type="text" value="${escapeHtml(sc.fluxPrompt || sc.visualPrompt || '')}" oninput="updateBpScene(${sIdx}, 'fluxPrompt', this.value); updateBpScene(${sIdx}, 'visualPrompt', this.value)" class="w-full rounded-lg bg-slate-950 border border-pink-800/60 p-1.5 text-pink-100 font-mono text-[10px]" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] text-fuchsia-300 font-bold mb-0.5">Beat #2 Pose / Ekspresi (Anti-Slideshow):</label>
+              <input type="text" value="${escapeHtml(sc.beat2Prompt || '')}" oninput="updateBpScene(${sIdx}, 'beat2Prompt', this.value)" class="w-full rounded-lg bg-slate-950 border border-fuchsia-800/60 p-1.5 text-fuchsia-200 font-mono text-[10px]" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-cyan-300 font-bold mb-0.5">Motion Prompt — Gerakan Karakter &amp; Kamera AI (I2V):</label>
+              <input type="text" value="${escapeHtml(sc.motionPrompt || '')}" oninput="updateBpScene(${sIdx}, 'motionPrompt', this.value)" class="w-full rounded-lg bg-slate-950 border border-cyan-800/60 p-1.5 text-cyan-200 font-mono text-[10px]" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectBlueprintEpisode(idx) {
+      if (currentBlueprint) {
+        currentBlueprint.characterBible = document.getElementById('bpCharacterBibleInput').value.trim();
+        if (document.getElementById('bpWorldAnchorInput')) {
+          currentBlueprint.worldAnchor = document.getElementById('bpWorldAnchorInput').value.trim();
+        }
+        if (document.getElementById('bpClosingQuestionInput') && currentBlueprint.episodes?.[activeBpEpIdx]) {
+          currentBlueprint.episodes[activeBpEpIdx].closingQuestion = document.getElementById('bpClosingQuestionInput').value.trim();
+        }
+      }
+      activeBpEpIdx = idx;
+      renderBlueprintEditor();
+    }
+
+    function updateBpScene(sIdx, field, val) {
+      if (!currentBlueprint) return;
+      currentBlueprint.episodes[activeBpEpIdx].scenes[sIdx][field] = val;
+    }
+
+    function updateBpVisualDemoType(sIdx, type) {
+      if (!currentBlueprint) return;
+      const defaults = {
+        none: null,
+        fingers: { type: 'fingers', left: 2, right: 3, op: '+', showResult: true, label: '2 + 3 = 5' },
+        count_objects: { type: 'count_objects', item: 'apel', countA: 2, itemB: 'jeruk', countB: 3, op: '+', showResult: true },
+        equation: { type: 'equation', left: '2', op: '+', right: '3', result: '5', note: 'HITUNG BARENG!' },
+        checklist: { type: 'checklist', title: 'LANGKAH', items: ['Langkah 1', 'Langkah 2', 'Langkah 3'] },
+        compare: { type: 'compare', leftTitle: 'SALAH', leftText: 'Cara lama', rightTitle: 'BENAR', rightText: 'Cara tepat' },
+        meter: { type: 'meter', title: 'PROGRESS', valueLabel: '80%', percent: 80, color: '#339AF0' },
+        timeline: { type: 'timeline', title: 'URUTAN PROSES', steps: ['Tahap 1', 'Tahap 2', 'Tahap 3'] },
+        doc_card: { type: 'doc_card', docType: 'berkas', title: 'SYARAT BERKAS', stamp: 'WAJIB!', fields: [{ label: 'KTP Asli', value: 'Aktif & jelas' }, { label: 'Kartu Keluarga', value: 'Asli + Fotokopi' }] },
+        prop_card: { type: 'prop_card', item: 'bintang', title: 'INFO', value: 'CONTOH' },
+        custom_svg: { type: 'custom_svg', title: 'DETAIL', caption: 'Ilustrasi vektor', svg: '<circle cx="210" cy="130" r="70" fill="#FFD43B" stroke="#111" stroke-width="8"/>' },
+        image_card: { type: 'image_card', title: 'CONTOH NYATA', caption: 'Foto dari web / ilustrasi', badges: ['Detail 1'], webQuery: 'indonesian passport document', imagePrompt: 'Bold black ink outline 2D comic illustration of passport document, vibrant flat colors, no text' }
+      };
+      currentBlueprint.episodes[activeBpEpIdx].scenes[sIdx].visualDemo = defaults[type] || null;
+      renderBlueprintEditor();
+    }
+
+    function updateBpVisualDemoJson(sIdx, rawJson) {
+      if (!currentBlueprint) return;
+      try {
+        currentBlueprint.episodes[activeBpEpIdx].scenes[sIdx].visualDemo = JSON.parse(rawJson);
+      } catch (e) {
+        alert('Format JSON Visual Demo tidak valid: ' + e.message);
+      }
+    }
+
+    function updateCastField(castIdx, field, val) {
+      if (!currentBlueprint) return;
+      const list = currentBlueprint.episodes?.[activeBpEpIdx]?.cast || currentBlueprint.cast;
+      if (!list?.[castIdx]) return;
+      list[castIdx][field] = val;
+      if (currentBlueprint.cast?.[castIdx] && currentBlueprint.cast !== list) {
+        currentBlueprint.cast[castIdx][field] = val;
+      }
+    }
+
+    async function rerollKomikCast() {
+      if (!currentBlueprint) return;
+      try {
+        const res = await fetch('/api/komik/reroll-cast', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            topic: currentBlueprint.input?.topic || '',
+            audience: document.getElementById('audienceSelect')?.value || currentBlueprint.input?.audience || 'teens',
+            visualStyle: document.getElementById('visualStyleSelect')?.value || currentBlueprint.input?.visualStyle || 'komik_2d'
+          })
+        });
+        const data = await res.json();
+        if (data?.ok && Array.isArray(data.cast) && data.cast.length >= 2) {
+          currentBlueprint.cast = data.cast;
+          if (currentBlueprint.episodes?.[activeBpEpIdx]) currentBlueprint.episodes[activeBpEpIdx].cast = data.cast;
+          renderBlueprintEditor();
+          return;
+        }
+      } catch (_) {}
+      const hairsM = ['jabrik', 'belah_tengah', 'kribo', 'topi', 'peci', 'undercut', 'mohawk_lucu'];
+      const hairsF = ['kuncir', 'bob', 'cepol', 'belah_tengah', 'poni_panjang', 'hijab'];
+      const bodies = ['slim', 'average', 'chubby', 'tall', 'petite', 'athletic'];
+      const heads = ['round', 'oval', 'square', 'heart', 'pear'];
+      const outfits = ['tshirt', 'hoodie', 'collar_shirt', 'overalls', 'dress', 'vest_jacket'];
+      const palettes = [['#FFD43B', '#F59F00'], ['#FF8FB1', '#E64980'], ['#74C0FC', '#1C7ED6'], ['#69DB7C', '#2F9E44'], ['#FFA94D', '#E8590C'], ['#B197FC', '#7048E8']];
+      const namesM = ['BIMO', 'RENDI', 'DONI', 'FAJAR', 'AGUS', 'TEGAR'];
+      const namesF = ['RINA', 'NADIA', 'MIRA', 'LALA', 'DINA', 'TASYA'];
+      const pick = (a) => a[Math.floor(Math.random() * a.length)];
+      const p1 = pick(palettes);
+      const p2 = pick(palettes.filter((p) => p[0] !== p1[0]));
+      const b1 = pick(bodies);
+      const b2 = pick(bodies.filter((b) => b !== b1));
+      const newCast = [
+        { id: 'udin', side: 'left', name: pick(namesM), gender: 'male', ageGroup: 'teen', bodyType: b1, headShape: pick(heads), outfitType: pick(outfits), skin: '#F6C9A0', hair: '#1E1E1E', hairStyle: pick(hairsM), accessory: 'none', shirt: p1[0], shirtDetail: p1[1], shirtPattern: 'garis', pants: '#3B5BDB', shoes: '#212529', labelColor: p1[0] },
+        { id: 'sari', side: 'right', name: pick(namesF), gender: 'female', ageGroup: 'teen', bodyType: b2, headShape: pick(heads), outfitType: pick(outfits), skin: '#F9D5B5', hair: '#5C3A21', hairStyle: pick(hairsF), accessory: 'none', shirt: p2[0], shirtDetail: p2[1], shirtPattern: 'hati', pants: '#495057', shoes: '#C2255C', labelColor: p2[0] }
+      ];
+      currentBlueprint.cast = newCast;
+      if (currentBlueprint.episodes?.[activeBpEpIdx]) currentBlueprint.episodes[activeBpEpIdx].cast = newCast;
+      renderBlueprintEditor();
+    }
+
+    let activeWatchdogTimer = null;
+    let activeEvtSource = null;
+
+    function setWatchdogBadge(text, level = 'ok') {
+      const b = document.getElementById('badgeWatchdog');
+      if (!b) return;
+      b.textContent = text;
+      b.className = level === 'warn'
+        ? 'px-2.5 py-1 rounded-full bg-amber-950 text-amber-300 border border-amber-600 font-bold animate-pulse'
+        : (level === 'err'
+            ? 'px-2.5 py-1 rounded-full bg-rose-950 text-rose-300 border border-rose-600 font-bold'
+            : 'px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700 font-semibold');
+    }
+
+    function stopJobWatchdog() {
+      if (activeWatchdogTimer) { clearInterval(activeWatchdogTimer); activeWatchdogTimer = null; }
+      if (activeEvtSource) { try { activeEvtSource.close(); } catch (_) {} activeEvtSource = null; }
+      setWatchdogBadge('Watchdog: Aktif', 'ok');
+    }
+
+    function forceSafeRefresh() {
+      stopJobWatchdog();
+      window.location.reload();
+    }
+
+    function attachJobStreamWithWatchdog({ jobId, onDone, onError, onUnlock }) {
+      stopJobWatchdog();
+      let lastSignalAt = Date.now();
+      let lastProgressVal = -1;
+      let lastProgressAt = Date.now();
+      let reconnectCount = 0;
+
+      const handleMsg = (msg) => {
+        lastSignalAt = Date.now();
+        if (msg.step === 'heartbeat') {
+          setWatchdogBadge('Watchdog: Live ●', 'ok');
+          return;
+        }
+        if (typeof msg.progress === 'number') {
+          document.getElementById('progressBar').style.width = `${msg.progress}%`;
+          if (msg.progress !== lastProgressVal) {
+            lastProgressVal = msg.progress;
+            lastProgressAt = Date.now();
+          }
+        }
+        if (msg.bubble) {
+          document.getElementById('studioStatusText').textContent = msg.bubble;
+          highlightAgent(msg.agent || 'lobi', msg.bubble);
+        }
+        if (msg.step === 'done' && Array.isArray(msg.results)) {
+          stopJobWatchdog();
+          onDone(msg.results);
+          onUnlock();
+        } else if (msg.step === 'error') {
+          stopJobWatchdog();
+          onError(msg.error || 'Terjadi kendala saat render.');
+          onUnlock();
+        }
+      };
+
+      const connectSse = () => {
+        if (activeEvtSource) { try { activeEvtSource.close(); } catch (_) {} }
+        activeEvtSource = new EventSource(`/api/stream/${jobId}`);
+        activeEvtSource.onmessage = (event) => {
+          try { handleMsg(JSON.parse(event.data)); } catch (_) {}
+        };
+        activeEvtSource.onerror = () => {
+          setWatchdogBadge('Watchdog: Reconnect...', 'warn');
+        };
+      };
+
+      connectSse();
+
+      // Watchdog memeriksa setiap 8 detik: jika sinyal berhenti >22 detik -> poll status server & reconnect;
+      // jika benar-benar macet >150 detik tanpa progres -> auto-refresh aman!
+      activeWatchdogTimer = setInterval(async () => {
+        const silentMs = Date.now() - lastSignalAt;
+        const stuckMs = Date.now() - lastProgressAt;
+
+        if (silentMs > 22000) {
+          setWatchdogBadge('Watchdog: Cek Server...', 'warn');
+          try {
+            const stRes = await fetch(`/api/job-status/${jobId}`);
+            const stData = await stRes.json();
+            if (stData.found && stData.job) {
+              const j = stData.job;
+              if (j.status === 'done' && Array.isArray(j.results)) {
+                handleMsg({ step: 'done', results: j.results, progress: 100, bubble: 'Dipulihkan otomatis oleh Watchdog!' });
+                return;
+              }
+              if (j.status === 'error') {
+                handleMsg({ step: 'error', error: j.error || 'Render gagal di server.' });
+                return;
+              }
+              if (j.updatedAt && j.updatedAt > lastSignalAt) {
+                handleMsg(j);
+              }
+            }
+            if (reconnectCount < 5) {
+              reconnectCount += 1;
+              connectSse();
+            }
+          } catch (_) {
+            setWatchdogBadge('Watchdog: Server Sibuk...', 'err');
+          }
+        }
+
+        if (stuckMs > 360000) {
+          setWatchdogBadge('Watchdog: Proses Lama (>6m)', 'err');
+          document.getElementById('studioStatusText').textContent = 'Render berjalan lebih dari 6 menit (kemungkinan antrean GPU padat) — cek terminal atau klik muat ulang bila perlu.';
+        }
+      }, 8000);
+    }
+
+    async function animateSceneOnly(qcId, sceneNumber, btnEl) {
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'I2V...'; }
+      document.getElementById('studioStatusText').textContent = `Menghidupkan Adegan #${sceneNumber} dengan True Motion I2V...`;
+      try {
+        const res = await fetch('/api/qc/animate-scene', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ qcId, sceneNumber })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'I2V sedang sibuk.');
+        document.getElementById('studioStatusText').textContent = data.message;
+        await refreshStatus();
+        if (data.item) openCinemaReviewDeck(data.item, true);
+      } catch (e) {
+        alert('Kendala Hidupkan I2V: ' + e.message);
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = 'Hidupkan I2V'; }
+      }
+    }
+
+    async function startRenderFromBlueprint() {
+      if (!currentBlueprint) return alert('Jalankan Tahap 1 (Riset Materi) terlebih dahulu.');
+      currentBlueprint.characterBible = document.getElementById('bpCharacterBibleInput').value.trim();
+      if (document.getElementById('bpWorldAnchorInput')) {
+        currentBlueprint.worldAnchor = document.getElementById('bpWorldAnchorInput').value.trim();
+      }
+      if (document.getElementById('bpClosingQuestionInput') && currentBlueprint.episodes?.[activeBpEpIdx]) {
+        const qVal = document.getElementById('bpClosingQuestionInput').value.trim();
+        currentBlueprint.episodes[activeBpEpIdx].closingQuestion = qVal;
+        const scList = currentBlueprint.episodes[activeBpEpIdx].scenes || [];
+        if (scList.length > 0) scList[scList.length - 1].closingQuestion = qVal;
+      }
+
+      // Sinkronkan pilihan Style & Audiens terbaru dari dropdown agar hasil render 100% sesuai pilihan saat ini!
+      const selectedStyle = document.getElementById('visualStyleSelect').value;
+      const selectedAudience = document.getElementById('audienceSelect').value;
+      const selectedLang = document.getElementById('marketLangSelect').value;
+      const selectedSubject = document.getElementById('subjectModeSelect')?.value || 'auto';
+      if (currentBlueprint.input) {
+        currentBlueprint.input.visualStyle = selectedStyle;
+        currentBlueprint.input.audience = selectedAudience;
+        currentBlueprint.input.marketLang = selectedLang;
+        if (selectedSubject !== 'auto') currentBlueprint.input.subjectMode = selectedSubject;
+      }
+
+      setLeftView('office');
+      const btn = document.getElementById('btnRenderStage');
+      const btnTop = document.getElementById('btnRenderBlueprintTop');
+      btn.disabled = true;
+      if (btnTop) btnTop.disabled = true;
+      const engSel = document.getElementById('renderEngineSelect')?.value || 'auto';
+      const is3DLocal = (engSel === 'remotion_3d') || (engSel === 'auto' && ['pixar_3d', 'cute_3d_chibi', 'real_engine_3d', 'claymation_3d'].includes(selectedStyle));
+      const is2DLocal = (engSel === 'remotion') || (engSel === 'auto' && ['komik_2d', 'anime_comic', 'classic_cartoon_2d', 'flat_2d', 'storybook_2d'].includes(selectedStyle));
+      btn.textContent = is3DLocal
+        ? 'Sedang Merender 3D WebGL (Iris Xe • Lip-Sync + SFX)...'
+        : (is2DLocal ? 'Sedang Merender Animasi 2D Remotion (Lip-Sync + SFX)...' : 'Sedang Merender Visual AI + True Motion I2V + TTS...');
+
+      const jobId = 'v26_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+      const unlockBtns = () => {
+        btn.disabled = false;
+        if (btnTop) btnTop.disabled = false;
+        btn.textContent = '2. Render Video Sesuai Blueprint → Meja QC';
+      };
+
+      attachJobStreamWithWatchdog({
+        jobId,
+        onDone: async (results) => {
+          producedList = results || [];
+          activeReviewItem = null;
+          await refreshStatus();
+          selectPreviewItem(0);
+          const freshItem = (qcItems || []).find((q) => q.subJobId === results?.[0]?.subJobId) || results?.[0];
+          if (freshItem) openCinemaReviewDeck(freshItem, true);
+          document.getElementById('studioStatusText').textContent = '✅ Selesai! Gambar sementara dibersihkan & tampilan Review diperbarui otomatis.';
+        },
+        onError: (errMsg) => alert('Kendala Render: ' + errMsg),
+        onUnlock: unlockBtns
+      });
+
+      try {
+        const res = await fetch('/api/render-blueprint', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            jobId,
+            blueprint: currentBlueprint,
+            overrideVisualStyle: selectedStyle,
+            overrideAudience: selectedAudience,
+            overrideMarketLang: selectedLang,
+            overrideSubjectMode: selectedSubject !== 'auto' ? selectedSubject : '',
+            geminiTtsVoice: document.getElementById('geminiVoiceSelect').value,
+            showTopTitle: Boolean(document.getElementById('optShowTopTitle')?.checked),
+            showSubtitles: document.getElementById('optShowSubtitles')?.checked !== false,
+            enableSfx: document.getElementById('optEnableSfx')?.checked !== false,
+            enableTwoBeat: document.getElementById('optEnableTwoBeat')?.checked !== false,
+            enableThreeBeat: document.getElementById('optEnableTwoBeat')?.checked !== false,
+            enableCinemaGrade: document.getElementById('optEnableCinemaGrade')?.checked !== false,
+            motionMode: document.getElementById('motionModeSelect')?.value || 'HERO_I2V_3BEAT',
+            renderEngine: document.getElementById('renderEngineSelect')?.value || 'auto'
+          })
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          stopJobWatchdog();
+          unlockBtns();
+          alert('Gagal memulai render: ' + (errData.error || res.statusText));
+        }
+      } catch (netErr) {
+        stopJobWatchdog();
+        unlockBtns();
+        alert('Koneksi ke server terputus: ' + netErr.message);
+      }
+    }
+
+    function selectPreviewItem(idx) {
+      const item = producedList[idx];
+      if (!item) return;
+      const player = document.getElementById('videoPlayer');
+      player.src = item.videoUrl + '?t=' + Date.now();
+      player.classList.remove('hidden');
+      document.getElementById('videoPlaceholder').classList.add('hidden');
+      const dl = document.getElementById('downloadLink');
+      dl.href = item.videoUrl;
+      dl.download = `${item.subJobId}.mp4`;
+      dl.classList.remove('hidden');
+
+      const tabs = document.getElementById('partTabs');
+      tabs.innerHTML = producedList.length > 1
+        ? producedList.map((_, i) => `<button onclick="selectPreviewItem(${i})" class="px-2 py-0.5 rounded text-[10px] font-bold ${i === idx ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300'}">Ep ${i + 1}</button>`).join('')
+        : '';
+    }
+
+    function renderQcQueue() {
+      const box = document.getElementById('qcQueueList');
+      if (!qcItems || qcItems.length === 0) {
+        box.innerHTML = '<div class="text-slate-500 p-4 border border-dashed border-slate-800 rounded-xl text-center">Belum ada video di Meja QC.</div>';
+        return;
+      }
+
+      box.innerHTML = qcItems.map((item, idx) => {
+        const isPending = item.status === 'PENDING_QC';
+        const safeQcId = escapeHtml(item.qcId);
+        const statusBadge = item.status === 'APPROVED_PUBLISHED'
+          ? '<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-bold">LOLOS QC & TAYANG</span>'
+          : (item.status === 'REJECTED'
+              ? '<span class="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700 font-bold">DITOLAK</span>'
+              : '<span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-600 font-bold">MENUNGGU QC</span>');
+
+        const validThumbs = (item.scenesMeta || []).filter((s) => s.imageUrl && s.imageUrl !== 'null');
+        const thumbsHtml = validThumbs.length > 0 ? `
+          <div class="space-y-1">
+            <div class="text-[10px] font-bold text-pink-300">Galeri Adegan (Klik gambar untuk Reroll / Ganti 1 Adegan):</div>
+            <div class="flex gap-1.5 overflow-x-auto pb-1">
+              ${validThumbs.map((s) => `
+                <button type="button" onclick="openRerollModal('${safeQcId}', ${Number(s.sceneNumber)})" class="flex-shrink-0 w-14 text-left group">
+                  <img src="${escapeHtml(s.imageUrl)}?t=${Date.now()}" onerror="this.parentElement.style.display='none'" class="w-14 h-24 object-cover rounded-lg border border-slate-700 group-hover:border-amber-400" />
+                  <div class="text-[9px] text-center text-slate-300 truncate mt-0.5">#${Number(s.sceneNumber)} Reroll</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : (item.cleanedTempFiles > 0 ? `<div class="text-[10px] text-emerald-400/90">🧹 ${Number(item.cleanedTempFiles)} file gambar/audio sementara telah dibersihkan otomatis.</div>` : '');
+
+        const factHtml = item.factSheet ? `
+          <details class="bg-slate-900/90 border border-sky-500/30 rounded-lg p-2 text-[10px] text-slate-300">
+            <summary class="cursor-pointer font-bold text-sky-300">Lihat Lembar Materi (Fact Sheet)</summary>
+            <div class="mt-1.5 space-y-1">
+              <div><b>Inti:</b> ${escapeHtml(item.factSheet.coreConcept || '-')}</div>
+              <div><b>Contoh:</b> ${escapeHtml(item.factSheet.concreteExample || '-')}</div>
+            </div>
+          </details>
+        ` : '';
+
+        return `
+          <div class="p-3 rounded-xl bg-slate-950 border ${isPending ? 'border-rose-500/50' : 'border-slate-800'} space-y-2">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="text-slate-400">${escapeHtml(item.sourceType)} • ${escapeHtml(item.createdAt)}</span>
+              ${statusBadge}
+            </div>
+            <div class="font-bold text-white text-xs">${escapeHtml(item.topic)}</div>
+            <div class="text-[10px] text-emerald-400">${escapeHtml(item.engineSummary)}</div>
+            <div class="text-[10px] text-sky-300">Audiens: <b>${escapeHtml(item.audienceLabel || item.audience || 'Anak TK/SD')}</b></div>
+            ${factHtml}
+            ${thumbsHtml}
+            <div class="flex gap-2">
+              <button onclick="previewQcVideo(${idx})" class="px-2.5 py-1 rounded bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[10px]">Putar Video</button>
+              <a href="${escapeHtml(item.videoUrl)}" download="${safeQcId}.mp4" class="px-2.5 py-1 rounded bg-slate-800 text-amber-300 font-bold text-[10px]">Unduh MP4</a>
+            </div>
+            ${isPending ? `
+              <div class="pt-1.5 border-t border-slate-800 space-y-1.5">
+                <textarea id="qcFbCap_${safeQcId}" rows="2" class="w-full rounded bg-slate-900 border border-slate-700 p-1.5 text-[10px] text-slate-200">${escapeHtml(item.package?.fbCaption || '')}</textarea>
+                <div class="flex flex-wrap gap-2 text-[10px]">
+                  <label class="flex items-center gap-1 text-blue-300"><input type="checkbox" id="qcTargetFb_${safeQcId}" checked /> FB Page</label>
+                  <label class="flex items-center gap-1 text-cyan-300"><input type="checkbox" id="qcTargetTt_${safeQcId}" checked /> TikTok</label>
+                  <label class="flex items-center gap-1 text-fuchsia-300"><input type="checkbox" id="qcTargetIg_${safeQcId}" /> IG Reels</label>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button onclick="approveQcItem('${safeQcId}', this)" class="py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[10px]">Approve & Tayangkan</button>
+                  <button onclick="rejectQcItem('${safeQcId}')" class="py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900 text-rose-300 font-bold text-[10px]">Tolak</button>
+                </div>
+              </div>
+            ` : `<div class="text-[10px] text-slate-400">${escapeHtml((item.publishLog || []).join(' | '))}</div>`}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function cleanupOldImages(btnEl) {
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Membersihkan...'; }
+      try {
+        const res = await fetch('/api/cleanup-temp-images', { method: 'POST' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Gagal membersihkan.');
+        const mb = ((data.freedBytes || 0) / (1024 * 1024)).toFixed(1);
+        document.getElementById('studioStatusText').textContent = `🧹 Pembersihan selesai: ${data.removedCount} file sementara di ${data.foldersCleaned} folder dihapus (${mb} MB dibebaskan).`;
+        await refreshStatus();
+      } catch (e) {
+        alert('Gagal bersih-bersih: ' + e.message);
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = '🧹 Bersihkan Gambar Lama'; }
+      }
+    }
+
+    function previewQcVideo(idx) {
+      const item = qcItems[idx];
+      if (!item) return;
+      openCinemaReviewDeck(item, true);
+      const player = document.getElementById('videoPlayer');
+      player.src = item.videoUrl + '?t=' + Date.now();
+      player.classList.remove('hidden');
+      document.getElementById('videoPlaceholder').classList.add('hidden');
+      const dl = document.getElementById('downloadLink');
+      dl.href = item.videoUrl;
+      dl.download = `${item.qcId}.mp4`;
+      dl.classList.remove('hidden');
+    }
+
+    function openRerollModal(qcId, sceneNumber) {
+      const item = qcItems.find((q) => q.qcId === qcId) || (activeReviewItem && (activeReviewItem.qcId === qcId || activeReviewItem.subJobId === qcId) ? activeReviewItem : null);
+      const sc = (item?.scenesMeta || []).find((s) => Number(s.sceneNumber) === Number(sceneNumber));
+      if (!sc) return;
+      rerollCtx = { qcId, sceneNumber };
+      document.getElementById('rerollModalTitle').textContent = `Ganti Gambar Adegan #${sceneNumber} (${sc.sectionLabel})`;
+      document.getElementById('rerollOnScreenInput').value = sc.onScreenText || '';
+      document.getElementById('rerollPromptInput').value = sc.visualPrompt || '';
+      document.getElementById('rerollMotionPromptInput').value = sc.motionPrompt || '';
+      document.getElementById('rerollMotionSelect').value = sc.cameraMotion || 'zoom_in';
+      document.getElementById('rerollStatusMsg').textContent = '';
+      document.getElementById('rerollModal').classList.remove('hidden');
+    }
+
+    function closeRerollModal() { document.getElementById('rerollModal').classList.add('hidden'); }
+
+    async function confirmRerollScene() {
+      const btn = document.getElementById('btnConfirmReroll');
+      const msg = document.getElementById('rerollStatusMsg');
+      btn.disabled = true;
+      msg.textContent = 'Menggenerate ulang gambar AI & merakit ulang MP4...';
+      try {
+        const res = await fetch('/api/qc/reroll-scene', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            qcId: rerollCtx.qcId,
+            sceneNumber: rerollCtx.sceneNumber,
+            newOnScreenText: document.getElementById('rerollOnScreenInput').value,
+            newVisualPrompt: document.getElementById('rerollPromptInput').value,
+            newMotionPrompt: document.getElementById('rerollMotionPromptInput').value,
+            newCameraMotion: document.getElementById('rerollMotionSelect').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Gagal reroll adegan.');
+        closeRerollModal();
+        await refreshStatus();
+        const idx = qcItems.findIndex((q) => q.qcId === rerollCtx.qcId);
+        if (idx !== -1) previewQcVideo(idx);
+        document.getElementById('studioStatusText').textContent = data.message;
+      } catch (e) {
+        msg.textContent = 'Error: ' + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function approveQcItem(qcId, btnEl) {
+      const platforms = [];
+      if (document.getElementById(`qcTargetFb_${qcId}`)?.checked) platforms.push('fb');
+      if (document.getElementById(`qcTargetTt_${qcId}`)?.checked) platforms.push('tiktok');
+      if (document.getElementById(`qcTargetIg_${qcId}`)?.checked) platforms.push('ig');
+      const editedFbCaption = document.getElementById(`qcFbCap_${qcId}`)?.value;
+
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Memproses...'; }
+      document.getElementById('studioStatusText').textContent = 'Mempublikasikan video yang lolos QC...';
+      try {
+        const res = await fetch('/api/qc/approve', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ qcId, platforms, editedFbCaption })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Gagal publish');
+        document.getElementById('studioStatusText').textContent = (data.logs || []).join(' | ');
+        refreshStatus();
+      } catch (e) {
+        alert('Kendala Approve QC: ' + e.message);
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = 'Approve & Tayangkan'; }
+      }
+    }
+
+    async function rejectQcItem(qcId) {
+      if (!confirm('Tandai video ini sebagai DITOLAK?')) return;
+      try {
+        const res = await fetch('/api/qc/reject', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ qcId })
+        });
+        if (!res.ok) {
+          const d = await res.json().catch(() => ({}));
+          throw new Error(d.error || 'Gagal menolak item QC');
+        }
+        refreshStatus();
+      } catch (e) {
+        alert('Kendala Tolak QC: ' + e.message);
+      }
+    }
+
+    function openSettings() { document.getElementById('settingsModal').classList.remove('hidden'); }
+    function closeSettings() { document.getElementById('settingsModal').classList.add('hidden'); }
+
+    async function saveSettings(keepOpen = false) {
+      const payload = {
+        geminiApiKey: document.getElementById('cfgGeminiKey').value,
+        geminiApiKeys: document.getElementById('cfgGeminiKeysPool').value,
+        geminiProModel: document.getElementById('cfgGeminiProModel')?.value || 'gemini-4-neon',
+        geminiTextModel: document.getElementById('cfgGeminiTextModel').value,
+        enableProPromptCompiler: document.getElementById('cfgEnableProPromptCompiler')?.checked !== false,
+        enableVisionDnaLock: document.getElementById('cfgEnableVisionDnaLock')?.checked !== false,
+        enableCinemaGrade: document.getElementById('optEnableCinemaGrade')?.checked !== false,
+        motionMode: document.getElementById('motionModeSelect')?.value || 'HERO_I2V_3BEAT',
+        geminiImageModel: document.getElementById('cfgGeminiImageModel').value,
+        visualSourceMode: document.getElementById('cfgVisualSourceMode').value,
+        hfVideoSpace: document.getElementById('cfgHfVideoSpace').value,
+        colabVideoApiUrl: document.getElementById('cfgColabVideoUrl').value,
+        pexelsApiKey: document.getElementById('cfgPexelsKey').value,
+        pixabayApiKey: document.getElementById('cfgPixabayKey')?.value || '',
+        cloudflareAccountId: document.getElementById('cfgCfAccountId').value,
+        cloudflareApiToken: document.getElementById('cfgCfToken').value,
+        huggingfaceApiToken: document.getElementById('cfgHfToken').value,
+        huggingfaceApiTokens: document.getElementById('cfgHfTokensPool')?.value || '',
+        autoVisualQc: document.getElementById('cfgAutoVisualQc').checked,
+        allowOfflineVisualFallback: document.getElementById('cfgAllowOfflineFallback').checked,
+        useHwEncoder: Boolean(document.getElementById('cfgUseHwEncoder')?.checked),
+        ttsMode: document.getElementById('cfgTtsMode').value,
+        geminiTtsVoice: document.getElementById('geminiVoiceSelect')?.value || 'Kore',
+        markAsAigc: document.getElementById('cfgMarkAsAigc').checked,
+        fbPageId: document.getElementById('cfgFbPageId').value,
+        fbPageAccessToken: document.getElementById('cfgFbToken').value,
+        igUserId: document.getElementById('cfgIgUserId').value,
+        igAccessToken: document.getElementById('cfgIgToken').value,
+        tiktokAccessToken: document.getElementById('cfgTiktokToken').value,
+        tiktokPostMode: document.getElementById('cfgTiktokMode').value
+      };
+      try {
+        const res = await fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (!res.ok) {
+          alert('Gagal menyimpan pengaturan ke .env');
+          return;
+        }
+      } catch (e) {
+        alert('Gagal menyimpan pengaturan: ' + e.message);
+        return;
+      }
+      ['cfgGeminiKey', 'cfgPexelsKey', 'cfgPixabayKey', 'cfgCfToken', 'cfgHfToken', 'cfgFbToken', 'cfgIgToken', 'cfgTiktokToken'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      if (!keepOpen) {
+        closeSettings();
+        const st = document.getElementById('studioStatusText');
+        if (st) st.textContent = 'Pengaturan & API Key berhasil disimpan permanen ke .env!';
+      }
+      refreshStatus();
+    }
+
+    function populateLiveModelDropdowns(liveModels, activeText, activeImg) {
+      if (!liveModels) return;
+      const tSel = document.getElementById('cfgGeminiTextModel');
+      const iSel = document.getElementById('cfgGeminiImageModel');
+
+      if (Array.isArray(liveModels.textModels) && liveModels.textModels.length > 0) {
+        const list = liveModels.textModels.slice(0, 10);
+        if (activeText && !list.includes(activeText)) list.unshift(activeText);
+        tSel.innerHTML = list.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+        tSel.value = activeText || list[0];
+      }
+      if (Array.isArray(liveModels.imageModels) && liveModels.imageModels.length > 0) {
+        const list = liveModels.imageModels.slice(0, 8);
+        if (activeImg && !list.includes(activeImg)) list.push(activeImg);
+        iSel.innerHTML = list.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+        iSel.value = activeImg || list[0];
+      }
+    }
+
+    async function testGeminiConnection() {
+      const box = document.getElementById('testGeminiResult');
+      box.textContent = 'Mendeteksi model aktif & menguji Gemini API...';
+      box.className = 'text-[11px] text-amber-300';
+      try {
+        await saveSettings(true);
+        const res = await fetch('/api/test-gemini', { method: 'POST' });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          const proSel = document.getElementById('cfgGeminiProModel');
+          if (proSel && data.modelUsed) proSel.value = data.modelUsed;
+          populateLiveModelDropdowns(data.liveModels, document.getElementById('cfgGeminiTextModel').value, document.getElementById('cfgGeminiImageModel').value);
+          box.textContent = data.message;
+          box.className = 'text-[11px] text-emerald-400 font-bold';
+        } else {
+          box.textContent = data.error || 'Gagal terhubung';
+          box.className = 'text-[11px] text-rose-400 font-bold';
+        }
+      } catch (e) {
+        box.textContent = 'Error koneksi Gemini: ' + e.message;
+        box.className = 'text-[11px] text-rose-400 font-bold';
+      }
+    }
+
+    async function testVisualConnections() {
+      const box = document.getElementById('testVisualResult');
+      box.classList.remove('hidden');
+      box.innerHTML = '<div class="text-amber-300">Menyimpan .env & menguji Pexels, Cloudflare Workers AI, dan HuggingFace Router...</div>';
+      await saveSettings(true);
+      try {
+        const res = await fetch('/api/test-visual', { method: 'POST' });
+        const data = await res.json();
+        const r = data.report || {};
+        const fmt = (label, item) => {
+          const color = item?.ok ? 'text-emerald-400' : 'text-rose-400';
+          const icon = item?.ok ? '✅' : '❌';
+          return `<div class="${color}">${icon} <b>${escapeHtml(label)}:</b> ${escapeHtml(item?.message || '-')}</div>`;
+        };
+        box.innerHTML = [
+          fmt('Pixabay Video/Photo (Pengganti Pexels)', r.pixabay),
+          fmt('Pexels Video/Photo', r.pexels),
+          fmt('Cloudflare Flux-1-Schnell', r.cloudflare),
+          fmt('HuggingFace Router', r.huggingface),
+          fmt('HF ZeroGPU I2V (Wan 2.2 / LTX-2.5)', r.hfVideoSpace),
+          fmt('HF Free Image Space (FLUX.1-schnell)', r.pollinations),
+          fmt('Google Colab GPU T4', r.colabTunnel)
+        ].join('');
+      } catch (e) {
+        box.innerHTML = `<div class="text-rose-400">Gagal menguji koneksi visual: ${escapeHtml(e.message)}</div>`;
+      }
+    }
+
+    function renderAssetList(boxId, items, bucket, withCheckbox) {
+      const box = document.getElementById(boxId);
+      if (!items || items.length === 0) {
+        box.innerHTML = '<div class="text-slate-500 italic">Belum ada file.</div>';
+        return;
+      }
+      box.innerHTML = items.map((f, idx) => `
+        <div class="flex items-center justify-between bg-slate-950/90 border border-slate-800 rounded-lg px-2 py-1">
+          <div class="flex items-center gap-2 truncate">
+            ${withCheckbox ? `<input type="checkbox" value="${escapeHtml(f)}" class="raw-clip-checkbox accent-pink-500" checked />` : ''}
+            <span class="text-white font-semibold truncate">${idx + 1}. ${escapeHtml(f)}</span>
+          </div>
+          <button type="button" data-bucket="${escapeHtml(bucket)}" data-filename="${escapeHtml(f)}" onclick="deleteAssetFile(this.dataset.bucket, this.dataset.filename)" class="text-rose-400 text-[10px] font-bold ml-2">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    async function uploadAssetFiles(bucket, fileList) {
+      if (!fileList || fileList.length === 0) return;
+      try {
+        for (const file of fileList) {
+          const res = await fetch(`/api/upload-asset/${bucket}`, {
+            method: 'POST',
+            headers: { 'x-filename': encodeURIComponent(file.name) },
+            body: file
+          });
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.error || `Gagal unggah ${file.name}`);
+          }
+        }
+        refreshStatus();
+      } catch (e) {
+        alert('Kendala Upload Aset: ' + e.message);
+      }
+    }
+
+    async function deleteAssetFile(bucket, filename) {
+      if (!confirm(`Hapus file "${filename}"?`)) return;
+      try {
+        const res = await fetch(`/api/asset/${bucket}/${encodeURIComponent(filename)}`, { method: 'DELETE' });
+        if (!res.ok) throw new Error('Gagal menghapus file.');
+        refreshStatus();
+      } catch (e) {
+        alert('Kendala Hapus Aset: ' + e.message);
+      }
+    }
+
+    async function startEditRawVideo() {
+      const checked = Array.from(document.querySelectorAll('.raw-clip-checkbox:checked')).map((el) => el.value);
+      if (checked.length === 0) return alert('Upload atau centang minimal 1 video HP.');
+      const btn = document.getElementById('btnEditRaw');
+      btn.disabled = true;
+      btn.textContent = 'Mengedit Video HP...';
+      const jobId = 'edit_' + Date.now();
+      const evtSource = new EventSource(`/api/stream/${jobId}`);
+      const resetEditBtn = () => {
+        evtSource.close();
+        btn.disabled = false;
+        btn.textContent = 'Auto-Edit Video HP → Meja QC';
+      };
+      evtSource.onmessage = (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.progress) document.getElementById('progressBar').style.width = `${msg.progress}%`;
+        if (msg.bubble) document.getElementById('studioStatusText').textContent = msg.bubble;
+        if (msg.step === 'done') {
+          producedList = msg.results;
+          selectPreviewItem(0);
+          openCinemaReviewDeck(msg.results[0], true);
+          refreshStatus();
+          resetEditBtn();
+        }
+        if (msg.step === 'error') {
+          alert(msg.error);
+          resetEditBtn();
+        }
+      };
+      evtSource.onerror = () => {
+        resetEditBtn();
+      };
+      try {
+        const res = await fetch('/api/edit-raw', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            jobId,
+            filenames: checked,
+            topic: document.getElementById('editTopicInput').value.trim(),
+            affiliateProduct: document.getElementById('editProductInput').value.trim(),
+            colorPreset: document.getElementById('editColorSelect').value,
+            speedFactor: Number(document.getElementById('editSpeedSelect').value),
+            audioMode: document.getElementById('editAudioModeSelect').value,
+            audience: document.getElementById('audienceSelect').value,
+            marketLang: document.getElementById('marketLangSelect')?.value || 'id',
+            geminiTtsVoice: document.getElementById('geminiVoiceSelect').value
+          })
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || 'Gagal memulai Auto-Editor Video HP');
+        }
+      } catch (e) {
+        alert('Kendala Edit HP: ' + e.message);
+        resetEditBtn();
+      }
+    }
+
+    async function saveAutopilotConfig() {
+      const schedules = document.getElementById('apSchedulesInput').value.split(',').map((s) => s.trim()).filter(Boolean);
+      const topicQueue = document.getElementById('apQueueTextarea').value.split('\n').map((t) => t.trim()).filter(Boolean);
+      const msgEl = document.getElementById('apSaveMsg');
+      try {
+        const res = await fetch('/api/autopilot', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            enabled: document.getElementById('apEnabledToggle').checked,
+            schedules,
+            audience: document.getElementById('apAudienceSelect').value,
+            visualStyle: document.getElementById('apVisualStyleSelect').value,
+            durationSec: Number(document.getElementById('durationSelect')?.value || 45),
+            marketLang: document.getElementById('marketLangSelect')?.value || 'id',
+            geminiTtsVoice: document.getElementById('geminiVoiceSelect')?.value || 'Kore',
+            niche: document.getElementById('apNicheInput').value,
+            topicQueue
+          })
+        });
+        if (!res.ok) throw new Error('Gagal menyimpan konfigurasi Auto-Pilot');
+        msgEl.textContent = 'Jadwal Auto-Pilot v26 tersimpan!';
+        refreshStatus();
+      } catch (e) {
+        msgEl.textContent = 'Error: ' + e.message;
+      }
+    }
+
+    async function runAutopilotNow() {
+      const msgEl = document.getElementById('apSaveMsg');
+      try {
+        const res = await fetch('/api/autopilot/run-now', { method: 'POST' });
+        const data = await res.json();
+        msgEl.textContent = data.message || data.error || 'Auto-Pilot dimulai.';
+      } catch (e) {
+        msgEl.textContent = 'Gagal menjalankan Auto-Pilot: ' + e.message;
+      }
+    }
+
+    
+    function switchReviewCapTab(which) {
+      ['fb', 'tt', 'ig'].forEach((k) => {
+        const pane = document.getElementById(`revCapPane${k.charAt(0).toUpperCase() + k.slice(1)}`);
+        const btn = document.getElementById(`capTab${k.charAt(0).toUpperCase() + k.slice(1)}`);
+        if (pane) pane.classList.toggle('hidden', k !== which);
+        if (btn) {
+          btn.className = k === which
+            ? 'px-2 py-0.5 rounded bg-blue-600 text-white font-bold'
+            : 'px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-bold';
+        }
+      });
+    }
+
+    async function rerollAllScenesInReview() {
+      if (!activeReviewItem) return;
+      const qcId = activeReviewItem.qcId || activeReviewItem.subJobId;
+      const btn = document.getElementById('btnRerollAllScenes');
+      if (btn) { btn.disabled = true; btn.textContent = 'Merender ulang semua adegan...'; }
+      document.getElementById('studioStatusText').textContent = 'Merender ulang seluruh visual adegan via Cloudflare FLUX / HF Space / Nano Banana 3 / Wan 2.2...';
+      try {
+        const res = await fetch('/api/qc/reroll-all', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ qcId })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Gagal reroll semua adegan.');
+        document.getElementById('studioStatusText').textContent = data.message;
+        await refreshStatus();
+        if (data.item) openCinemaReviewDeck(data.item, true);
+      } catch (e) {
+        alert('Error Reroll Semua Adegan: ' + e.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Reroll Semua Adegan (Anti-Kotak)'; }
+      }
+    }
+
+    async function refreshStatus() {
+      try {
+        const res = await fetch('/api/status');
+        const data = await res.json();
+
+        document.getElementById('badgeFfmpeg').textContent = data.ffmpeg ? 'FFmpeg: Siap' : 'FFmpeg: Belum Ada';
+        document.getElementById('badgeFfmpeg').className = data.ffmpeg
+          ? 'px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700'
+          : 'px-2.5 py-1 rounded-full bg-rose-950 text-rose-300 border border-rose-700';
+
+        document.getElementById('badgeGemini').textContent = data.geminiKeyCount > 0
+          ? `Gemini Key: ${data.geminiKeyCount} Aktif`
+          : 'Gemini Key: Belum Diisi!';
+        document.getElementById('badgeGemini').className = data.geminiKeyCount > 0
+          ? 'px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700 font-semibold'
+          : 'px-2.5 py-1 rounded-full bg-amber-950 text-amber-300 border border-amber-600 font-bold';
+
+        document.getElementById('topQcCount').textContent = data.pendingQcCount || 0;
+        document.getElementById('tabQcCount').textContent = data.pendingQcCount || 0;
+
+        qcItems = data.qcQueue || [];
+        renderQcQueue();
+        if (qcItems.length > 0 && !activeReviewItem) {
+          openCinemaReviewDeck(qcItems[0], false);
+        }
+        renderAssetList('rawVideoList', data.rawVideos, 'raw', true);
+        renderAssetList('bgmList', data.bgmTracks, 'bgm', false);
+
+        if (document.getElementById('cfgGeminiProModel')) document.getElementById('cfgGeminiProModel').value = data.geminiProModel || 'gemini-4-neon';
+        document.getElementById('cfgGeminiTextModel').value = data.geminiTextModel || 'gemini-3.8-flash';
+        if (document.getElementById('cfgEnableProPromptCompiler')) document.getElementById('cfgEnableProPromptCompiler').checked = data.enableProPromptCompiler !== false;
+        if (document.getElementById('cfgEnableVisionDnaLock')) document.getElementById('cfgEnableVisionDnaLock').checked = data.enableVisionDnaLock !== false;
+        document.getElementById('cfgGeminiImageModel').value = data.geminiImageModel || 'gemini-nano-banana-3';
+        document.getElementById('cfgVisualSourceMode').value = data.visualSourceMode || 'AI_ANIMATION_I2V';
+        if (document.getElementById('motionModeSelect') && data.motionMode) document.getElementById('motionModeSelect').value = data.motionMode;
+        if (document.getElementById('badgeEncoderMini') && data.videoEncoderLabel) document.getElementById('badgeEncoderMini').textContent = 'Encoder: ' + data.videoEncoderLabel;
+        const hwBadge = document.getElementById('badgeHardwareGpu');
+        if (hwBadge && data.hardwareProfile) {
+          const hw = data.hardwareProfile;
+          if (hw.tier === 'iris_xe') {
+            hwBadge.textContent = `🖥️ GPU: Iris Xe (WebGL ${hw.gl}, ${hw.concurrency}x)`;
+            hwBadge.className = 'px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-600 font-bold';
+          } else if (hw.tier === 'dedicated_gpu') {
+            hwBadge.textContent = `🖥️ GPU: ${hw.label.slice(0, 22)} (WebGL)`;
+            hwBadge.className = 'px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-600 font-bold';
+          } else {
+            hwBadge.textContent = `🖥️ GPU: ${hw.label.slice(0, 20)} (${hw.gl})`;
+            hwBadge.className = 'px-2.5 py-1 rounded-full bg-sky-950 text-sky-300 border border-sky-700 font-semibold';
+          }
+          hwBadge.title = hw.summary || '';
+        }
+        if (document.getElementById('cfgHfVideoSpace')) document.getElementById('cfgHfVideoSpace').value = data.hfVideoSpace || 'zerogpu-aoti/wan2-2-fp8da-aoti-faster';
+        if (document.getElementById('cfgColabVideoUrl')) document.getElementById('cfgColabVideoUrl').value = data.colabVideoApiUrl || '';
+        const gpuBtn = document.getElementById('btnGpuT4Status');
+        if (gpuBtn) {
+          if (data.colabVideoApiUrl) {
+            gpuBtn.textContent = '⚡ GPU T4: Terpasang';
+            gpuBtn.className = 'px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-600 font-extrabold transition';
+          } else {
+            gpuBtn.textContent = '⚡ GPU T4: Standby';
+            gpuBtn.className = 'px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-700/60 font-bold transition';
+          }
+        }
+        document.getElementById('cfgTtsMode').value = data.ttsMode || 'HYBRID_TTS';
+        document.getElementById('cfgMarkAsAigc').checked = Boolean(data.markAsAigc);
+        if (document.getElementById('cfgAutoVisualQc')) document.getElementById('cfgAutoVisualQc').checked = data.autoVisualQc !== false;
+        document.getElementById('cfgAllowOfflineFallback').checked = data.allowOfflineVisualFallback !== false;
+        if (document.getElementById('cfgUseHwEncoder')) document.getElementById('cfgUseHwEncoder').checked = Boolean(data.useHwEncoder);
+        if (data.cloudflareAccountId && !document.getElementById('cfgCfAccountId').value) {
+          document.getElementById('cfgCfAccountId').value = data.cloudflareAccountId;
+        }
+        const badges = [
+          data.hasPexelsKey ? '<span class="text-emerald-400">Pexels:✓</span>' : '<span class="text-slate-500">Pexels:-</span>',
+          data.hasCloudflareFree ? '<span class="text-emerald-400">CF:✓</span>' : '<span class="text-slate-500">CF:-</span>',
+          data.hasHuggingFaceToken ? `<span class="text-emerald-400">HF:✓(${data.hfTokenCount || 1})</span>` : '<span class="text-slate-500">HF:-</span>'
+        ].join(' · ');
+        document.getElementById('visualKeyBadges').innerHTML = badges;
+        if (data.fbPageId) document.getElementById('cfgFbPageId').value = data.fbPageId;
+        if (data.igUserId) document.getElementById('cfgIgUserId').value = data.igUserId;
+
+        const ap = data.autopilotConfig || {};
+        document.getElementById('apEnabledToggle').checked = Boolean(ap.enabled);
+        document.getElementById('apSchedulesInput').value = (ap.schedules || []).join(', ');
+        if (document.getElementById('apAudienceSelect')) document.getElementById('apAudienceSelect').value = ap.audience || 'kids_tk_sd';
+        document.getElementById('apVisualStyleSelect').value = ap.visualStyle || 'real_engine_3d';
+        document.getElementById('apNicheInput').value = ap.niche || '';
+        document.getElementById('apQueueTextarea').value = (ap.topicQueue || []).join('\n');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function importVaultFile(file) {
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const res = await fetch('/api/vault/import', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(parsed)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Gagal import key.');
+        alert(`Berhasil mengimpor ${data.importedCount} kunci API ke .env & Brankas Lintas Versi!`);
+        refreshStatus();
+      } catch (e) {
+        alert('Error Import Vault: ' + e.message);
+      }
+    }
+
+    refreshStatus();
+  </script>
+
+</body>
