@@ -745,3 +745,72 @@ test('KomikEpisode (2D) and ThreeEpisode (3D) render hybrid scenes (actor, objec
     if (fs.existsSync(out3d)) fs.unlinkSync(out3d);
   }
 });
+
+test('renderEpisodeWithRemotion emits onProgress with hw tier cleanly without TDZ ReferenceError', async () => {
+  const http = require('node:http');
+  const os = require('node:os');
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'komik-tdz-reg-'));
+  const jobDir = path.join(tmpRoot, 'job_reg');
+  fs.mkdirSync(jobDir, { recursive: true });
+
+  const server = http.createServer((req, res) => {
+    const cleanRel = String(req.url || '').replace(/^\/output\//, '').split('?')[0];
+    const target = path.join(tmpRoot, path.normalize(cleanRel));
+    if (target.startsWith(tmpRoot) && fs.existsSync(target) && fs.statSync(target).isFile()) {
+      res.writeHead(200, { 'Content-Type': target.endsWith('.mp3') ? 'audio/mpeg' : 'application/octet-stream' });
+      fs.createReadStream(target).pipe(res);
+    } else {
+      res.writeHead(404);
+      res.end();
+    }
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  const progressEvents = [];
+
+  try {
+    const bp = komik.normalizeKomikBlueprint(
+      {
+        researchTitle: 'Progress Regression Test',
+        lines: [
+          {
+            speaker: 'udin',
+            spokenLine: 'Tes progress callback aman tanpa TDZ.',
+            mood: 'happy',
+            pose: 'wave',
+            camera: 'two_shot'
+          }
+        ]
+      },
+      { topic: 'Tes progress callback', marketLang: 'id', visualStyle: 'real_engine_3d' }
+    );
+
+    const res = await komik.renderEpisodeWithRemotion({
+      subId: 'job_reg',
+      jobDir,
+      ep: bp.episodes[0],
+      inputCfg: { topic: 'Tes progress callback', marketLang: 'id', visualStyle: 'real_engine_3d', audience: 'teens' },
+      overlayOpts: { renderEngine: 'remotion_3d', showSubtitles: true, enableSfx: true },
+      deps: {
+        generateSceneVoiceover: async (_txt, outPath) => {
+          fs.copyFileSync(path.join(ROOT, 'remotion', 'public', 'sample', 'line_1.mp3'), outPath);
+          return 'mock_tts';
+        },
+        trimAudioSilenceSafe: async () => {},
+        getMediaDurationSec: async () => 0.7,
+        BGM_DIR: path.join(tmpRoot, 'empty_bgm'),
+        getPort: () => port
+      },
+      onProgress: (ev) => progressEvents.push(ev)
+    });
+
+    assert.ok(fs.existsSync(res.outMp4) && fs.statSync(res.outMp4).size > 20000);
+    const assembleProgress = progressEvents.filter((e) => e.step === 'assemble' && e.agent === 'lobi');
+    assert.ok(assembleProgress.length >= 1, 'onProgress harus menerima update render dari renderMediaSmart');
+    assert.ok(/Render .*\((Iris Xe|GPU|CPU)\): \d+%/.test(assembleProgress[0].bubble));
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});

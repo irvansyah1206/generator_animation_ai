@@ -1500,12 +1500,15 @@ async function renderMediaSmart({ compositionId, inputProps, outputLocation, onP
     inputProps: propsWithHw,
     concurrency: hw.concurrency,
     chromiumOptions: { gl: glBackend },
-    onProgress
+    onProgress: typeof onProgress === 'function' ? (p) => onProgress({ ...p, hw }) : undefined
   });
 
   try {
     await tryRender(hw.gl);
   } catch (err) {
+    if (err instanceof ReferenceError || err instanceof TypeError || err instanceof SyntaxError) {
+      throw err;
+    }
     if (hw.gl !== 'swiftshader') {
       console.warn(`[Remotion Hardware Render] WebGL gl="${hw.gl}" gagal (${err.message}), mencoba fallback gl="swiftshader"...`);
       await tryRender('swiftshader');
@@ -1739,12 +1742,15 @@ async function renderEpisodeWithRemotion({
     compositionId,
     inputProps,
     outputLocation: outMp4,
-    onProgress: ({ progress }) => {
+    onProgress: ({ progress, hw: activeHw }) => {
       if (onProgress) {
+        const hwLabel = activeHw?.tier === 'iris_xe'
+          ? 'Iris Xe'
+          : (activeHw?.tier === 'dedicated_gpu' ? 'GPU' : 'CPU');
         onProgress({
           step: 'assemble',
           agent: 'lobi',
-          bubble: `Render ${styleBadgeFromKey(effectiveStyle)} (${hw.tier === 'iris_xe' ? 'Iris Xe' : 'CPU'}): ${Math.round(progress * 100)}%`,
+          bubble: `Render ${styleBadgeFromKey(effectiveStyle)} (${hwLabel}): ${Math.round(progress * 100)}%`,
           progress: 48 + Math.round(progress * 49)
         });
       }
